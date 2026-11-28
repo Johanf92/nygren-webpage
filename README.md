@@ -4,10 +4,10 @@ Nettsiden til Nygren Massasje. Bygget med Next.js, React, TypeScript og Tailwind
 
 ## Kom i gang
 
-Krever Node.js 22.13 eller nyere.
+Krever Node.js 22.13 eller nyere. Fram til `package-lock.json` er lagt inn i GitHub, brukes `npm install` ved første oppsett.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
