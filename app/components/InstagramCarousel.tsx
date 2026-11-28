@@ -13,10 +13,72 @@ const dateFormat = new Intl.DateTimeFormat("nb-NO", {
   timeZone: "Europe/Oslo",
 });
 
+type InstagramEmbedWindow = Window & {
+  instgrm?: { Embeds?: { process: () => void } };
+};
+
+let embedScriptPromise: Promise<void> | null = null;
+
+function loadInstagramEmbedScript(): Promise<void> {
+  const instagram = window as InstagramEmbedWindow;
+  if (instagram.instgrm?.Embeds?.process) return Promise.resolve();
+  if (embedScriptPromise) return embedScriptPromise;
+
+  embedScriptPromise = new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      script.remove();
+      embedScriptPromise = null;
+      reject(new Error("Instagram embed script could not load"));
+    };
+    document.head.appendChild(script);
+  });
+  return embedScriptPromise;
+}
+
+function InstagramEmbed({ permalink }: { permalink: string }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void loadInstagramEmbedScript()
+      .then(() => {
+        if (active) (window as InstagramEmbedWindow).instgrm?.Embeds?.process();
+      })
+      .catch(() => {
+        if (active) setFailed(true);
+      });
+    return () => { active = false; };
+  }, []);
+
+  return (
+    <div className="w-full min-w-0 overflow-hidden bg-paper px-2 py-3">
+      {failed ? (
+        <p className="px-3 py-10 text-center text-sm text-muted-ink">
+          Kunne ikke laste Instagram-avspilleren. <a href={permalink} target="_blank" rel="noopener noreferrer" className="underline">Åpne videoen på Instagram</a>.
+        </p>
+      ) : (
+        <blockquote
+          className="instagram-media"
+          data-instgrm-permalink={permalink}
+          data-instgrm-version="14"
+          style={{ background: "#fff", border: 0, margin: "0 auto", maxWidth: "100%", minWidth: "0", width: "100%" }}
+        >
+          <a href={permalink} target="_blank" rel="noopener noreferrer">Laster Instagram-video …</a>
+        </blockquote>
+      )}
+    </div>
+  );
+}
+
 function InstagramPostCard({ post }: { post: InstagramPost }) {
   const [imageFailed, setImageFailed] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [embedRequested, setEmbedRequested] = useState(false);
   const caption = post.caption.replace(/\s+/g, " ").trim();
   const excerpt = caption.length > 180 ? `${caption.slice(0, 177).trimEnd()}…` : caption;
   const date = post.timestamp ? new Date(post.timestamp) : null;
@@ -24,7 +86,7 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
 
   return (
     <article className="w-[82vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-paper sm:w-[430px] lg:w-[calc((100%_-_2.5rem)/3)]">
-      <div className="relative aspect-[4/5] overflow-hidden bg-leire">
+      {embedRequested ? <InstagramEmbed permalink={post.permalink} /> : <div className="relative aspect-[4/5] overflow-hidden bg-leire">
         {videoPlaying && post.videoUrl && !videoFailed ? (
           <video
             className="absolute inset-0 size-full object-contain bg-black"
@@ -65,9 +127,18 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
           </button>
         )}
         {post.mediaType === "VIDEO" && !videoPlaying && (!post.videoUrl || videoFailed) && (
-          <span className="absolute bottom-4 right-4 rounded-full bg-paper/95 px-3 py-2 text-sm font-medium text-ink">Video på Instagram</span>
+          <button
+            type="button"
+            onClick={() => setEmbedRequested(true)}
+            className="absolute inset-0 flex items-center justify-center bg-black/10 transition hover:bg-black/20 focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-mur"
+            aria-label="Last inn Instagram-avspiller for video"
+          >
+            <span className="flex items-center gap-2 rounded-full bg-paper/95 px-5 py-3 text-sm font-semibold text-ink shadow-lg">
+              <Play aria-hidden="true" className="size-5 fill-current" /> Spill av her
+            </span>
+          </button>
         )}
-      </div>
+      </div>}
       <div className="p-6">
         {published && <time dateTime={post.timestamp!} className="text-sm font-medium text-mur">{published}</time>}
         {excerpt && <p className="mt-3 break-words text-base leading-7 text-ink/78">{excerpt}</p>}
