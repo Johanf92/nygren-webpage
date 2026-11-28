@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowDown, ChevronDown } from "lucide-react";
 import { formatPrice, treatmentCategories } from "../data/treatments";
 
 const cardStyles = [
@@ -107,12 +107,18 @@ export function TreatmentPrices({ bookingUrl }: { bookingUrl: string }) {
                     </li>
                   ))}
                 </ul>
-                <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mb-7 mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-mur px-6 py-3 text-base font-semibold text-paper hover:bg-mur-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur">
-                  Bestill i Timma <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
               </details>
             </div>
           ))}
+          <div className="mt-8 flex flex-col gap-5 rounded-2xl bg-sand/60 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-base font-semibold leading-6">Finn en time som passer</p>
+              <p className="mt-1 text-base leading-7 text-muted-ink">Velg behandling og tidspunkt i Timma.</p>
+            </div>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-mur px-6 py-3 text-base font-semibold text-paper transition-colors hover:bg-mur-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur sm:w-auto">
+              Bestill time
+            </a>
+          </div>
         </div>
       </div>
     </section>
