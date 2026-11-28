@@ -109,9 +109,11 @@ function videoUrl(value: unknown): string | null {
     (host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
   );
   if (!allowedHost) return null;
-  // Only expose actual video CDN assets, never arbitrary external URLs.
+  // Instagram/Facebook CDN video endpoints can use extensionless signed paths.
+  // Restrict the origin and reject obvious non-video media, rather than requiring .mp4.
   try {
-    if (!/\.(?:mp4|m4v|mov|webm)$/i.test(decodeURIComponent(url.pathname))) return null;
+    const path = decodeURIComponent(url.pathname);
+    if (!path || path === "/" || /\.(?:jpe?g|png|webp|gif|svg|avif|heic|bmp)(?:$|\/)/i.test(path)) return null;
   } catch {
     return null;
   }
@@ -197,7 +199,7 @@ export async function fetchInstagramPosts(
       headers: { Authorization: `Bearer ${config.accessToken}` },
       signal: AbortSignal.timeout(8_000),
       redirect: "error",
-      next: { revalidate: 3_600 },
+      next: { revalidate: 300 },
     });
 
     if (!response.ok) throw new Error("Instagram request failed");
