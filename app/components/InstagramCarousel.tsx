@@ -98,8 +98,8 @@ export default function InstagramCarousel() {
   };
 
   return (
-    <section id="instagram" aria-labelledby="instagram-heading" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
-      <div className="mx-auto max-w-[88rem]">
+    <section id="instagram" aria-labelledby="instagram-heading" className="overflow-x-clip bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto min-w-0 max-w-[88rem]">
         <div className="mb-12 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-mur"><Camera aria-hidden="true" className="size-4" /> Fra Instagram</p>
@@ -113,7 +113,7 @@ export default function InstagramCarousel() {
           )}
         </div>
         {posts.length > 0 ? (
-          <div id="instagram-posts" ref={track} className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
+          <div id="instagram-posts" ref={track} className="scrollbar-none flex w-full min-w-0 snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain">
             {posts.map((post) => <InstagramPostCard key={post.id} post={post} />)}
           </div>
         ) : (
