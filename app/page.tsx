@@ -3,7 +3,6 @@ import Image from "next/image";
 import Visit from "./components/Visit";
 import { caroline } from "./data/caroline";
 import { ArrowRight, ArrowUpRight, Mail, Sparkles } from "lucide-react";
-import InstagramCarousel from "./components/InstagramCarousel";
 import BrandWordmark from "./components/BrandWordmark";
 import MobileNavigation from "./components/MobileNavigation";
 import { Treatments, TreatmentPrices } from "./components/Treatments";
@@ -168,7 +167,7 @@ export default function Home() {
         </div>
       </section>
 
-      <InstagramCarousel />
+      {/* Midlertidig deaktivert for å isolere mulig nettbrett-overflow. */}
       <div aria-hidden="true" className="bg-sand px-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[88rem] border-t border-ink/15" />
       </div>
