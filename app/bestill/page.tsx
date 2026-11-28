@@ -5,7 +5,9 @@ import BrandWordmark from "../components/BrandWordmark";
 
 export const metadata: Metadata = {
   title: "Bestill time | Nygren Massasje",
-  description: "Velg behandling og finn en ledig time hos Caroline på Tolvsrød Torg.",
+  description: "Bestill massasje og velværebehandling hos Caroline Nygren på Tolvsrød Torg i Tønsberg. Velg behandling og finn ledig time i Timma.",
+  alternates: { canonical: "/bestill" },
+  openGraph: { title: "Bestill time | Nygren Massasje", url: "/bestill" },
 };
 
 const timmaUrl =
