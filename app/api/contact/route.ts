@@ -18,9 +18,13 @@ export async function POST(request: Request) {
 
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
-  if (!origin || !host || new URL(origin).host !== host) {
-    return reply("Ugyldig forespørsel.", 403);
+  let sameOrigin = false;
+  try {
+    sameOrigin = Boolean(origin && host && new URL(origin).host === host);
+  } catch {
+    sameOrigin = false;
   }
+  if (!sameOrigin) return reply("Ugyldig forespørsel.", 403);
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = safeSender(process.env.CONTACT_FROM_EMAIL);
