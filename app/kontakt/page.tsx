@@ -11,9 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const bookingUrl =
-    process.env.NEXT_PUBLIC_TIMMA_URL ?? "https://bestill.timma.no/reservation/bedrehverdag";
-
   return (
     <main className="min-h-screen bg-paper px-5 pb-20 text-ink sm:px-8">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-5 py-7">
@@ -49,14 +46,12 @@ export default function ContactPage() {
             <p className="mt-3 leading-7 text-muted-ink">
               Se ledige timer og bestill direkte i Timma.
             </p>
-            <a
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/bestill"
               className="mt-5 inline-block rounded-full bg-mur px-6 py-3 font-semibold text-paper hover:bg-mur-dark"
             >
               Bestill time <ArrowUpRight aria-hidden="true" className="ml-1 inline size-4" />
-            </a>
+            </Link>
           </div>
         </div>
 
