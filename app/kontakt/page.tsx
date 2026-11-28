@@ -7,7 +7,9 @@ import { caroline } from "../data/caroline";
 
 export const metadata: Metadata = {
   title: "Kontakt | Nygren Massasje",
-  description: "Ta kontakt med Caroline hos Nygren Massasje på Tolvsrød Torg.",
+  description: "Kontakt Caroline hos Nygren Massasje på Tolvsrød Torg i Tønsberg. Still spørsmål om massasje og behandlinger, eller bestill time.",
+  alternates: { canonical: "/kontakt" },
+  openGraph: { title: "Kontakt Caroline | Nygren Massasje", url: "/kontakt" },
 };
 
 export default function ContactPage() {
