@@ -35,6 +35,7 @@ Hvis du har egne endringer i sporede filer, lagre eller commit dem før du hente
 | Instagram-henting på serveren | `app/lib/instagram.ts` og `app/api/instagram/route.ts` |
 | Kontaktformular | `app/components/ContactForm.tsx` |
 | Kontaktsidens layout og tekst | `app/kontakt/page.tsx` |
+| Bestillingsside med valgfri Timma-iframe | `app/bestill/page.tsx` |
 | Besøksseksjonen og kart | `app/components/Visit.tsx` |
 | Farger, fonter og globale stiler | `app/globals.css` |
 | Sidetittel og metabeskrivelse | `app/layout.tsx` |
@@ -87,6 +88,14 @@ npm run build
 Deretter: sjekk forsiden og kontaktsiden på både mobil og desktop, prøv Timma-lenkene, bla i Instagram-karusellen, og se at ingen horisontal scrollbar vises for hele siden.
 
 Bruk `git status` før du committer. Midlertidige testfiler, spesielt `test-instagram.mjs`, skal ikke legges til Git.
+
+## Timma-bestilling
+
+Alle bestillingsknappene går til `/bestill`, som har Nygren-header og en lenke tilbake til forsiden. Fram til Timmas offisielle iframe-URL er konfigurert, viser siden en knapp som åpner Timma i en ny fane.
+
+For å aktivere innebygging: Logg inn i Timma Pro og finn **Bedrift → Bedriftsinformasjon → Embed** under nettbookingen. Kopier URL-en fra `src`-attributtet i koden Timma gir dere, og legg den inn som `NEXT_PUBLIC_TIMMA_EMBED_URL` i `.env.local` og hostingens miljøvariabler. Ikke bruk vanlig bestillingslenke som iframe-URL uten å kontrollere at det er adressen Timma oppgir.
+
+Timma opplyser at den integrerte versjonen kan sende kunden videre til Timma for å fullføre booking. Selve Timma-grensesnittet kan ikke styles gjennom CSS i vårt prosjekt. Endre fargetema i **Timma Pro → Bedrift → Innstillinger for nettbooking**. Timma anbefaler vanlig lenke for best opplevelse på mobil.
 
 ## Kontaktskjema
 
