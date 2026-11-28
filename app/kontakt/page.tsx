@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import BrandWordmark from "../components/BrandWordmark";
 import ContactForm from "../components/ContactForm";
 import { caroline } from "../data/caroline";
@@ -24,20 +25,21 @@ export default function ContactPage() {
         </Link>
       </header>
 
-      <div className="mx-auto mt-10 grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+      <div className="mx-auto mt-10 grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-mur">Nygren Massasje</p>
-          <h1 className="mt-5 font-serif text-5xl sm:text-6xl">Kontakt Caroline</h1>
+          <h1 className="mt-5 font-serif text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl">Kontakt Caroline</h1>
           <p className="mt-6 text-lg leading-8 text-muted-ink">
             Har du spørsmål om behandlingene eller besøket ditt? Send meg en henvendelse.
           </p>
           <a
             href={`mailto:${caroline.email}`}
-            className="mt-6 inline-block break-all py-2 text-mur underline underline-offset-4"
+            className="mt-6 inline-flex items-center gap-3 break-all py-2 font-semibold text-mur underline underline-offset-4"
           >
+            <Mail aria-hidden="true" className="size-5 shrink-0" />
             {caroline.email}
           </a>
-          <p className="mt-5 leading-7">Du finner meg på {caroline.location}.</p>
+          <p className="mt-5 flex items-center gap-2 leading-7"><MapPin aria-hidden="true" className="size-5 shrink-0 text-mur" /> Du finner meg på {caroline.location}.</p>
           <Link href="/#finn-frem" className="inline-block py-3 text-mur underline underline-offset-4">
             Se lokasjon og parkering
           </Link>
@@ -53,13 +55,15 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="mt-5 inline-block rounded-full bg-mur px-6 py-3 font-semibold text-paper hover:bg-mur-dark"
             >
-              Bestill time ↗
+              Bestill time <ArrowUpRight aria-hidden="true" className="ml-1 inline size-4" />
             </a>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-ink/25 p-6 sm:p-9">
-          <h2 className="font-serif text-3xl">Din henvendelse</h2>
+        <div className="rounded-[2rem] border border-ink/20 bg-sand/25 p-6 shadow-[0_16px_50px_rgba(48,40,35,0.04)] sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-mur">Send en melding</p>
+          <h2 className="mt-3 font-serif text-4xl tracking-[-0.025em]">Din henvendelse</h2>
+          <p className="mt-3 text-sm leading-6 text-muted-ink">Fyll ut skjemaet, så får Caroline meldingen direkte på e-post.</p>
           <ContactForm />
         </div>
       </div>
