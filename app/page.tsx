@@ -150,6 +150,9 @@ export default function Home() {
       </section>
 
       <InstagramCarousel />
+      <div aria-hidden="true" className="bg-sand px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[88rem] border-t border-ink/15" />
+      </div>
       <Visit />
 
       <section id="kontakt" className="bg-mur px-5 py-24 text-paper sm:px-8 lg:px-12 lg:py-32">
