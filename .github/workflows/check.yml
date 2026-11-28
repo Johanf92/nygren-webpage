@@ -28,5 +28,8 @@ jobs:
       - name: Instagram-tester
         run: npm run test:instagram
 
+      - name: Kontaktskjema-tester
+        run: npm run test:contact
+
       - name: Produksjonsbygg
         run: npm run build
