@@ -48,9 +48,23 @@ function GiftCardLink({ className = "" }: { className?: string }) {
   );
 }
 
+const businessStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  name: "Nygren Massasje",
+  url: "https://carolinenygren.no",
+  email: caroline.email,
+  image: "https://carolinenygren.no/images/caroline-hero.webp",
+  description: "Massasje og velvære hos Caroline Nygren på Tolvsrød Torg i Tønsberg.",
+  areaServed: { "@type": "City", name: "Tønsberg" },
+  hasMap: caroline.mapUrl,
+  sameAs: [process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/massasjenygren/"],
+};
+
 export default function Home() {
   return (
     <main className="overflow-hidden bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessStructuredData).replace(/</g, "\\u003c") }} />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur">
         <div className="mx-auto flex min-h-20 min-w-0 max-w-[88rem] items-center justify-between gap-2 px-3 py-4 min-[360px]:px-5 sm:gap-3 sm:px-8 lg:px-12">
           <a href="#topp" aria-label="Nygren Massasje – til toppen" className="shrink-0">
