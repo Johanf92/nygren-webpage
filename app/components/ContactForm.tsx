@@ -84,7 +84,7 @@ export default function ContactForm() {
       </div>
 
       <p id="message-help" className="text-sm leading-6 text-muted-ink">
-        Ikke skriv sensitive helseopplysninger her. Ønsker du å bestille time, bruker du Timma.
+        Ikke oppgi sensitive helseopplysninger i meldingen.
       </p>
 
       <button
