@@ -5,8 +5,8 @@
 Nettsiden har en serverrute, `/api/instagram`, som henter inntil seks innlegg
 fra den tilkoblede kontoen. Tilgangsnøkkelen blir på serveren. Karusellen viser
 bilder, korte bildetekster når de finnes, publiseringsdato og lenker til
-originalinnleggene. Videoer bruker et forhåndsvisningsbilde; album vises som
-ett kort. Det finnes ingen innloggingsknapp for nettsidens besøkende.
+originalinnleggene. Videoer bruker et forhåndsvisningsbilde. Dersom API-et leverer en videofil, kan den
+spilles i kortet; ellers åpnes videoen på Instagram. Album vises som ett kort. Det finnes ingen innloggingsknapp for nettsidens besøkende.
 
 Oppdiktede eksempelinnlegg er fjernet. Når kontoen ikke er koblet til, eller
 feeden ikke kan hentes, viser seksjonen en lenke til Instagram-profilen.
@@ -117,8 +117,8 @@ innlegg med tilgjengelige forhåndsvisningsbilder.
 
 ## 3. Oppdatering og varig drift
 
-Meta-forespørselen har Next.js-cache på én time. Feeden oppdateres derfor
-omtrent hver time ved besøk, ikke gjennom en separat bakgrunnsjobb. Signed
+Meta-forespørselen har Next.js-cache på fem minutter. Feeden kan derfor
+oppdateres ved besøk etter at cachen er utløpt, ikke gjennom en separat bakgrunnsjobb. Signed
 bildeadresser fra Instagram kan utløpe; et bilde som ikke kan lastes vises
 som en lenke til originalinnlegget. Ingen tilfeldige erstatningsbilder brukes.
 
