@@ -1,0 +1,35 @@
+name: Sjekk nettsiden
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Hent kode
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installer avhengigheter
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: Instagram-tester
+        run: npm run test:instagram
+
+      - name: Kontaktskjema-tester
+        run: npm run test:contact
+
+      - name: Produksjonsbygg
+        run: npm run build

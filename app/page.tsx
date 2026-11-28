@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Visit from "./components/Visit";
 import { caroline } from "./data/caroline";
-import { ArrowUpRight, Mail, Sparkles } from "lucide-react";
-import InstagramCarousel from "./components/InstagramCarousel";
+import { ArrowRight, ArrowUpRight, Mail, Sparkles } from "lucide-react";
 import BrandWordmark from "./components/BrandWordmark";
+import MobileNavigation from "./components/MobileNavigation";
 import { Treatments, TreatmentPrices } from "./components/Treatments";
 
 const bookingUrl = process.env.NEXT_PUBLIC_TIMMA_URL ?? "https://bestill.timma.no/reservation/bedrehverdag";
@@ -15,12 +15,12 @@ function ActionLink({ href, children, className = "" }: { href: string; children
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={href.startsWith("/") ? undefined : "_blank"}
+      rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
       className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
     >
       {children}
-      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      {href.startsWith("/") ? <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-0.5" /> : <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
     </a>
   );
 }
@@ -28,7 +28,7 @@ function ActionLink({ href, children, className = "" }: { href: string; children
 function BookingLink({ className = "" }: { className?: string }) {
   return (
     <ActionLink
-      href={bookingUrl}
+      href="/bestill"
       className={`bg-mur text-paper hover:bg-mur-dark focus-visible:outline-mur ${className}`}
     >
       Bestill time
@@ -47,21 +47,39 @@ function GiftCardLink({ className = "" }: { className?: string }) {
   );
 }
 
+const businessStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  name: "Nygren Massasje",
+  url: "https://carolinenygren.no",
+  email: caroline.email,
+  image: "https://carolinenygren.no/images/caroline-hero.webp",
+  description: "Massasje og velvære hos Caroline Nygren på Tolvsrød Torg i Tønsberg.",
+  areaServed: { "@type": "City", name: "Tønsberg" },
+  hasMap: caroline.mapUrl,
+  sameAs: [process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/massasjenygren/"],
+};
+
 export default function Home() {
   return (
     <main className="overflow-hidden bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessStructuredData).replace(/</g, "\\u003c") }} />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12">
+        <div className="mx-auto flex min-h-20 min-w-0 max-w-[88rem] items-center justify-between gap-2 px-3 py-4 min-[360px]:px-5 sm:gap-3 sm:px-8 lg:px-12">
           <a href="#topp" aria-label="Nygren Massasje – til toppen" className="shrink-0">
             <BrandWordmark />
           </a>
-          <nav aria-label="Hovedmeny" className="hidden items-center gap-8 text-sm font-medium text-ink/80 lg:flex">
+          <nav aria-label="Hovedmeny" className="hidden items-center gap-6 text-sm font-medium text-ink/80 lg:flex xl:gap-8">
             <a href="#behandlinger" className="transition hover:text-ink">Behandlinger</a>
+            <a href="#priser" className="transition hover:text-ink">Priser</a>
             <a href="#om" className="transition hover:text-ink">Om Caroline</a>
-            <a href="#instagram" className="transition hover:text-ink">Instagram</a>
+            <a href="#finn-frem" className="transition hover:text-ink">Finn frem</a>
             <a href="/kontakt" className="transition hover:text-ink">Kontakt</a>
           </nav>
-          <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
+            <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !gap-1 !px-2 !py-2 max-[359px]:text-xs min-[360px]:!px-3 sm:!gap-2 sm:!px-4" />
+            <MobileNavigation />
+          </div>
         </div>
       </header>
 
@@ -103,7 +121,7 @@ export default function Home() {
       </section>
 
       <Treatments />
-      <TreatmentPrices bookingUrl={bookingUrl} />
+      <TreatmentPrices bookingUrl="/bestill" />
 
       <section id="om" className="grid bg-leire text-ink lg:grid-cols-2">
         <div className="relative min-h-[440px] lg:min-h-[720px]">
@@ -149,7 +167,10 @@ export default function Home() {
         </div>
       </section>
 
-      <InstagramCarousel />
+      {/* Midlertidig deaktivert for å isolere mulig nettbrett-overflow. */}
+      <div aria-hidden="true" className="bg-sand px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[88rem] border-t border-ink/15" />
+      </div>
       <Visit />
 
       <section id="kontakt" className="bg-mur px-5 py-24 text-paper sm:px-8 lg:px-12 lg:py-32">

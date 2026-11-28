@@ -115,7 +115,7 @@ export function TreatmentPrices({ bookingUrl }: { bookingUrl: string }) {
               <p className="text-base font-semibold leading-6">Finn en time som passer</p>
               <p className="mt-1 text-base leading-7 text-muted-ink">Velg behandling og tidspunkt i Timma.</p>
             </div>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-mur px-6 py-3 text-base font-semibold text-paper transition-colors hover:bg-mur-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur sm:w-auto">
+            <a href={bookingUrl} className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-mur px-6 py-3 text-base font-semibold text-paper transition-colors hover:bg-mur-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur sm:w-auto">
               Bestill time
             </a>
           </div>

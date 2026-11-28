@@ -19,3 +19,5 @@ coverage/
 .vinext/
 .openai/
 .vercel/
+# Midlertidig lokal test av privat Instagram-tilkobling
+test-instagram.mjs

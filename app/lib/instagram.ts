@@ -170,10 +170,11 @@ export function normalizeInstagramPosts(payload: unknown): InstagramPost[] {
     if (!preview || !permalink) continue;
 
     const parsedTimestamp = typeof media.timestamp === "string" ? Date.parse(media.timestamp) : NaN;
+    const playableVideo = mediaType === "VIDEO" ? videoUrl(media.media_url) : null;
     posts.push({
       id: media.id,
       imageUrl: preview,
-      ...(mediaType === "VIDEO" && videoUrl(media.media_url) ? { videoUrl: videoUrl(media.media_url)! } : {}),
+      ...(playableVideo ? { videoUrl: playableVideo } : {}),
       permalink,
       caption: typeof media.caption === "string" ? media.caption : "",
       mediaType,
