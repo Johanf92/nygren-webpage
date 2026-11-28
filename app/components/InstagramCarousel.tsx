@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Camera, Play, X } from "lucide-react";
-import { createPortal } from "react-dom";
+import { ArrowLeft, ArrowRight, Camera, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { InstagramPost } from "../lib/instagram";
 
@@ -14,103 +13,10 @@ const dateFormat = new Intl.DateTimeFormat("nb-NO", {
   timeZone: "Europe/Oslo",
 });
 
-type InstagramEmbedWindow = Window & {
-  instgrm?: { Embeds?: { process: () => void } };
-};
-
-let embedScriptPromise: Promise<void> | null = null;
-
-function loadInstagramEmbedScript(): Promise<void> {
-  const instagram = window as InstagramEmbedWindow;
-  if (instagram.instgrm?.Embeds?.process) return Promise.resolve();
-  if (embedScriptPromise) return embedScriptPromise;
-
-  embedScriptPromise = new Promise<void>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://www.instagram.com/embed.js";
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      script.remove();
-      embedScriptPromise = null;
-      reject(new Error("Instagram embed script could not load"));
-    };
-    document.head.appendChild(script);
-  });
-  return embedScriptPromise;
-}
-
-function InstagramEmbed({ permalink }: { permalink: string }) {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    void loadInstagramEmbedScript()
-      .then(() => {
-        if (active) (window as InstagramEmbedWindow).instgrm?.Embeds?.process();
-      })
-      .catch(() => {
-        if (active) setFailed(true);
-      });
-    return () => { active = false; };
-  }, []);
-
-  return (
-    <div className="w-full min-w-0 overflow-hidden bg-paper px-2 py-3">
-      {failed ? (
-        <p className="px-3 py-10 text-center text-sm text-muted-ink">
-          Kunne ikke laste Instagram-avspilleren. <a href={permalink} target="_blank" rel="noopener noreferrer" className="underline">Åpne videoen på Instagram</a>.
-        </p>
-      ) : (
-        <blockquote
-          className="instagram-media"
-          data-instgrm-permalink={permalink}
-          data-instgrm-version="14"
-          style={{ background: "#fff", border: 0, margin: "0 auto", maxWidth: "100%", minWidth: "0", width: "100%" }}
-        >
-          <a href={permalink} target="_blank" rel="noopener noreferrer">Laster Instagram-video …</a>
-        </blockquote>
-      )}
-    </div>
-  );
-}
-
-function InstagramVideoDialog({ permalink, onClose }: { permalink: string; onClose: () => void }) {
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [onClose]);
-
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 p-3 sm:p-6" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-label="Instagram-video" className="flex max-h-[95dvh] w-full max-w-[430px] flex-col overflow-hidden rounded-2xl bg-paper shadow-2xl">
-        <div className="flex shrink-0 items-center justify-between border-b border-ink/10 px-4 py-3">
-          <span className="text-sm font-semibold text-ink">Video fra Nygren Massasje</span>
-          <button type="button" onClick={onClose} aria-label="Lukk video" className="grid size-10 place-items-center rounded-full hover:bg-leire focus-visible:outline-2 focus-visible:outline-mur"><X aria-hidden="true" className="size-5" /></button>
-        </div>
-        <div className="min-h-0 overflow-y-auto">
-          <InstagramEmbed permalink={permalink} />
-        </div>
-      </div>
-    </div>,
-    document.body,
-  );
-}
-
-
 function InstagramPostCard({ post }: { post: InstagramPost }) {
   const [imageFailed, setImageFailed] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [embedRequested, setEmbedRequested] = useState(false);
   const caption = post.caption.replace(/\s+/g, " ").trim();
   const excerpt = caption.length > 180 ? `${caption.slice(0, 177).trimEnd()}…` : caption;
   const date = post.timestamp ? new Date(post.timestamp) : null;
@@ -159,16 +65,17 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
           </button>
         )}
         {post.mediaType === "VIDEO" && !videoPlaying && (!post.videoUrl || videoFailed) && (
-          <button
-            type="button"
-            onClick={() => setEmbedRequested(true)}
+          <a
+            href={post.permalink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="absolute inset-0 flex items-center justify-center bg-black/10 transition hover:bg-black/20 focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-mur"
-            aria-label="Last inn Instagram-avspiller for video"
+            aria-label="Se videoen på Instagram (åpnes i ny fane)"
           >
             <span className="flex items-center gap-2 rounded-full bg-paper/95 px-5 py-3 text-sm font-semibold text-ink shadow-lg">
-              <Play aria-hidden="true" className="size-5 fill-current" /> Spill av her
+              <Play aria-hidden="true" className="size-5 fill-current" /> Se video på Instagram
             </span>
-          </button>
+          </a>
         )}
       </div>
       <div className="p-6">
@@ -183,7 +90,6 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
           Se innlegget på Instagram<span className="sr-only"> (åpnes i ny fane)</span>
         </a>
       </div>
-      {embedRequested && <InstagramVideoDialog permalink={post.permalink} onClose={() => setEmbedRequested(false)} />}
     </article>
   );
 }
