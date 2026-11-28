@@ -2,8 +2,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nygren Massasje | Behandlinger og priser",
-  description: "Massasje, gravidmassasje, barnemassasje, lymfedrenasje, vipper og bryn og hårfjerning hos Caroline Nygren. Se behandlinger og priser, og bestill time i Timma.",
+  metadataBase: new URL("https://carolinenygren.no"),
+  title: "Massasje på Tolvsrød i Tønsberg | Nygren Massasje",
+  description: "Nygren Massasje på Tolvsrød i Tønsberg tilbyr klassisk massasje, velværemassasje, gravidmassasje, barnemassasje og lymfedrenasje. Se priser og bestill time.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    siteName: "Nygren Massasje",
+    title: "Massasje på Tolvsrød i Tønsberg | Nygren Massasje",
+    description: "Massasje og velvære hos Caroline Nygren på Tolvsrød Torg i Tønsberg. Se behandlinger, priser og bestill time.",
+    url: "/",
+  },
+  twitter: { card: "summary" },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
