@@ -61,13 +61,14 @@ installasjon, slik at fremtidige installasjoner kan bruke `npm ci`.
 | `app/components/Treatments.tsx` | Behandlingskort, Les mer og prisliste |
 | `app/data/treatments.ts` | Behandlingstekster, priser og varigheter |
 | `app/data/caroline.ts` | Om Caroline, kontakt og besøksinformasjon |
-| `app/components/InstagramCarousel.tsx` | Foreløpige eksempelinnlegg |
+| `app/components/InstagramCarousel.tsx` | Instagram-karusell og profillenke ved utilgjengelig feed |
+| `app/api/instagram/route.ts` | Serverbasert henting av Instagram-innlegg |
 | `app/kontakt/page.tsx` | Kontaktside |
 | `app/globals.css` | Farger og globale stiler |
 
 ## Ikke ferdig tilkoblet
 
-- Instagram viser fortsatt eksempelinnlegg, ikke en automatisk feed.
+- Instagram-koden er klar for kontotilkobling. Se [Instagram-oppsett](INSTAGRAM-OPPSETT.md) for Meta-app, konto-ID og hemmelige serververdier.
 - Gavekortknappen bruker bookinglenken inntil `NEXT_PUBLIC_GIFTCARD_URL` er satt.
 - Kontaktskjemaet åpner kundens e-postprogram. Det sender ikke fra serveren.
 - Adresse, kartlenke, parkering og utdanning må bekreftes med Caroline.
@@ -75,7 +76,8 @@ installasjon, slik at fremtidige installasjoner kan bruke `npm ci`.
   Se `NYGREN-OPPDATERING-2026-10-04.md` for publiseringssjekken.
 
 Opplasting til GitHub publiserer ikke nettsiden til domenet. Ingen automatisk
-deploy eller Instagram-integrasjon er lagt til i denne importen.
+deploy er satt opp. Instagram henter først ekte innlegg når kontotilgangen er
+konfigurert; tilgangsnøkler ligger ikke i repoet.
 
 ## Kontroller
 

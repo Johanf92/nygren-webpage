@@ -1,32 +1,130 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Camera } from "lucide-react";
-import { useRef } from "react";
-
-// Eksempelinnlegg fra designutkastet. Automatisk Instagram-henting er ikke tilkoblet.
-const posts = [
-  { image: "/images/relax7.webp", alt: "Et rolig øyeblikk med en varm kopp", text: "Små pauser kan gjøre en stor forskjell i en travel hverdag." },
-  { image: "/images/relax3.webp", alt: "Rolig stemning og tid til avkobling", text: "Finn behandlingen som passer kroppen din akkurat i dag." },
-  { image: "/images/relax9.webp", alt: "Bøker og en kopp i et rolig rom", text: "Tid til å lande, samle tankene og puste litt lettere." },
-];
+import { ArrowLeft, ArrowRight, Camera, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { InstagramPost } from "../lib/instagram";
 
 const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/massasjenygren/";
+const dateFormat = new Intl.DateTimeFormat("nb-NO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Oslo",
+});
+
+function InstagramPostCard({ post }: { post: InstagramPost }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const caption = post.caption.replace(/\s+/g, " ").trim();
+  const excerpt = caption.length > 180 ? `${caption.slice(0, 177).trimEnd()}…` : caption;
+  const date = post.timestamp ? new Date(post.timestamp) : null;
+  const published = date && !Number.isNaN(date.getTime()) ? dateFormat.format(date) : null;
+
+  return (
+    <article className="w-[82vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-paper sm:w-[430px] lg:w-[calc((100%_-_2.5rem)/3)]">
+      <a href={post.permalink} target="_blank" rel="noopener noreferrer" className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-mur">
+        <div className="relative aspect-[4/5] bg-leire">
+          {imageFailed ? (
+            <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-muted-ink">
+              <Camera aria-hidden="true" className="size-7" />
+              <p className="text-base">Se innlegget på Instagram</p>
+            </div>
+          ) : (
+            <Image
+              src={post.imageUrl}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(min-width: 1536px) 443px, (min-width: 1024px) 30vw, (min-width: 640px) 430px, 82vw"
+              onError={() => setImageFailed(true)}
+            />
+          )}
+          {post.mediaType === "VIDEO" && !imageFailed && (
+            <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-paper/95 px-3 py-2 text-sm font-medium text-ink">
+              <Play aria-hidden="true" className="size-4" /> Video
+            </span>
+          )}
+        </div>
+        <div className="p-6">
+          {published && <time dateTime={post.timestamp!} className="text-sm font-medium text-mur">{published}</time>}
+          {excerpt && <p className="mt-3 break-words text-base leading-7 text-ink/78">{excerpt}</p>}
+          <p className="mt-4 text-sm font-semibold underline underline-offset-4 group-hover:text-mur">
+            Se innlegget på Instagram<span className="sr-only"> (åpnes i ny fane)</span>
+          </p>
+        </div>
+      </a>
+    </article>
+  );
+}
 
 export default function InstagramCarousel() {
   const track = useRef<HTMLDivElement>(null);
-  const move = (direction: number) => track.current?.scrollBy({ left: direction * Math.min(track.current.clientWidth * 0.82, 460), behavior: "smooth" });
+  const [posts, setPosts] = useState<InstagramPost[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  return <section id="instagram" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
-    <div className="mx-auto max-w-[88rem]">
-      <div className="mb-12 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-mur"><Camera className="size-4" /> Fra Instagram</p><h2 className="mt-5 font-serif text-5xl leading-none tracking-[-0.035em] sm:text-6xl">Små pust i hverdagen.</h2></div>
-        <div className="flex items-center gap-3"><button type="button" onClick={() => move(-1)} aria-label="Forrige innlegg" className="grid size-12 place-items-center rounded-full border border-ink/25 transition hover:bg-ink hover:text-white"><ArrowLeft className="size-5" /></button><button type="button" onClick={() => move(1)} aria-label="Neste innlegg" className="grid size-12 place-items-center rounded-full border border-ink/25 transition hover:bg-ink hover:text-white"><ArrowRight className="size-5" /></button></div>
+  useEffect(() => {
+    const controller = new AbortController();
+    let mounted = true;
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+
+    async function loadPosts() {
+      try {
+        const response = await fetch("/api/instagram", { signal: controller.signal });
+        if (!response.ok) return;
+        const data: { posts?: InstagramPost[] } = await response.json();
+        if (mounted && Array.isArray(data.posts)) setPosts(data.posts);
+      } catch {
+        // Keep the profile link available if the feed cannot be reached.
+      } finally {
+        window.clearTimeout(timeout);
+        if (mounted) setLoading(false);
+      }
+    }
+
+    void loadPosts();
+    return () => {
+      mounted = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
+
+  const move = (direction: number) => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.current?.scrollBy({
+      left: direction * Math.min(track.current.clientWidth * 0.82, 460),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <section id="instagram" aria-labelledby="instagram-heading" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-[88rem]">
+        <div className="mb-12 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-mur"><Camera aria-hidden="true" className="size-4" /> Fra Instagram</p>
+            <h2 id="instagram-heading" className="mt-5 font-serif text-5xl leading-none tracking-[-0.035em] sm:text-6xl">Små pust i hverdagen.</h2>
+          </div>
+          {posts.length > 1 && (
+            <div className="flex items-center gap-3">
+              <button type="button" onClick={() => move(-1)} aria-label="Forrige innlegg" aria-controls="instagram-posts" className="grid size-12 place-items-center rounded-full border border-ink/25 transition hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"><ArrowLeft aria-hidden="true" className="size-5" /></button>
+              <button type="button" onClick={() => move(1)} aria-label="Neste innlegg" aria-controls="instagram-posts" className="grid size-12 place-items-center rounded-full border border-ink/25 transition hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"><ArrowRight aria-hidden="true" className="size-5" /></button>
+            </div>
+          )}
+        </div>
+        {posts.length > 0 ? (
+          <div id="instagram-posts" ref={track} className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
+            {posts.map((post) => <InstagramPostCard key={post.id} post={post} />)}
+          </div>
+        ) : (
+          <div role="status" className="rounded-2xl border border-ink/15 px-6 py-8 text-base leading-7 text-muted-ink">
+            {loading ? "Henter innlegg fra Instagram …" : "Se siste nytt og små øyeblikk fra Caroline på Instagram."}
+          </div>
+        )}
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="mt-9 inline-flex min-h-11 items-center border-b border-ink/30 pb-1 text-sm font-semibold transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+          Følg på Instagram
+        </a>
       </div>
-      <div ref={track} className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
-        {posts.map((post, index) => <article key={post.image} className="min-w-[82vw] snap-start overflow-hidden rounded-[1.75rem] bg-paper sm:min-w-[430px] lg:min-w-[calc((100%-2.5rem)/3)]"><div className="relative aspect-[4/5]"><Image src={post.image} alt={post.alt} fill className="object-cover" sizes="(min-width: 1024px) 32vw, 82vw" /></div><div className="p-6"><p className="text-xs font-bold uppercase tracking-[0.2em] text-mur">Innlegg {String(index + 1).padStart(2, "0")}</p><p className="mt-3 text-base leading-7 text-ink/78">{post.text}</p></div></article>)}
-      </div>
-      <a href={instagramUrl} target="_blank" rel="noreferrer" className="mt-9 inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-sm font-semibold transition hover:border-ink">Følg på Instagram <ArrowRight className="size-4" /></a>
-    </div>
-  </section>;
+    </section>
+  );
 }
