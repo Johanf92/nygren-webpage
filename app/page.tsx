@@ -52,7 +52,7 @@ export default function Home() {
   return (
     <main className="overflow-hidden bg-paper text-ink">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12">
+        <div className="mx-auto flex min-h-20 min-w-0 max-w-[88rem] items-center justify-between gap-2 px-3 py-4 min-[360px]:px-5 sm:gap-3 sm:px-8 lg:px-12">
           <a href="#topp" aria-label="Nygren Massasje – til toppen" className="shrink-0">
             <BrandWordmark />
           </a>
@@ -63,8 +63,8 @@ export default function Home() {
             <a href="#finn-frem" className="transition hover:text-ink">Finn frem</a>
             <a href="/kontakt" className="transition hover:text-ink">Kontakt</a>
           </nav>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
+            <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !gap-1 !px-2 !py-2 max-[359px]:text-xs min-[360px]:!px-3 sm:!gap-2 sm:!px-4" />
             <MobileNavigation />
           </div>
         </div>
