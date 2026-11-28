@@ -15,6 +15,8 @@ const dateFormat = new Intl.DateTimeFormat("nb-NO", {
 
 function InstagramPostCard({ post }: { post: InstagramPost }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
   const caption = post.caption.replace(/\s+/g, " ").trim();
   const excerpt = caption.length > 180 ? `${caption.slice(0, 177).trimEnd()}…` : caption;
   const date = post.timestamp ? new Date(post.timestamp) : null;
@@ -22,37 +24,62 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
 
   return (
     <article className="w-[82vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-paper sm:w-[430px] lg:w-[calc((100%_-_2.5rem)/3)]">
-      <a href={post.permalink} target="_blank" rel="noopener noreferrer" className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-mur">
-        <div className="relative aspect-[4/5] bg-leire">
-          {imageFailed ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-muted-ink">
-              <Camera aria-hidden="true" className="size-7" />
-              <p className="text-base">Se innlegget på Instagram</p>
-            </div>
-          ) : (
-            <Image
-              src={post.imageUrl}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(min-width: 1536px) 443px, (min-width: 1024px) 30vw, (min-width: 640px) 430px, 82vw"
-              onError={() => setImageFailed(true)}
-            />
-          )}
-          {post.mediaType === "VIDEO" && !imageFailed && (
-            <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-paper/95 px-3 py-2 text-sm font-medium text-ink">
-              <Play aria-hidden="true" className="size-4" /> Video
+      <div className="relative aspect-[4/5] overflow-hidden bg-leire">
+        {videoPlaying && post.videoUrl && !videoFailed ? (
+          <video
+            className="absolute inset-0 size-full object-contain bg-black"
+            src={post.videoUrl}
+            poster={post.imageUrl}
+            controls
+            playsInline
+            autoPlay
+            preload="none"
+            onError={() => { setVideoFailed(true); setVideoPlaying(false); }}
+            aria-label="Video fra Instagram"
+          />
+        ) : imageFailed ? (
+          <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-muted-ink">
+            <Camera aria-hidden="true" className="size-7" />
+            <p className="text-base">Se innlegget på Instagram</p>
+          </div>
+        ) : (
+          <Image
+            src={post.imageUrl}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="(min-width: 1536px) 443px, (min-width: 1024px) 30vw, (min-width: 640px) 430px, 82vw"
+            onError={() => setImageFailed(true)}
+          />
+        )}
+        {post.mediaType === "VIDEO" && !videoPlaying && !videoFailed && post.videoUrl && (
+          <button
+            type="button"
+            onClick={() => setVideoPlaying(true)}
+            className="absolute inset-0 flex items-center justify-center bg-black/10 transition hover:bg-black/20 focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-mur"
+            aria-label="Spill av Instagram-video i kortet"
+          >
+            <span className="grid size-16 place-items-center rounded-full bg-paper/95 text-ink shadow-lg">
+              <Play aria-hidden="true" className="size-7 fill-current" />
             </span>
-          )}
-        </div>
-        <div className="p-6">
-          {published && <time dateTime={post.timestamp!} className="text-sm font-medium text-mur">{published}</time>}
-          {excerpt && <p className="mt-3 break-words text-base leading-7 text-ink/78">{excerpt}</p>}
-          <p className="mt-4 text-sm font-semibold underline underline-offset-4 group-hover:text-mur">
-            Se innlegget på Instagram<span className="sr-only"> (åpnes i ny fane)</span>
-          </p>
-        </div>
-      </a>
+          </button>
+        )}
+        {post.mediaType === "VIDEO" && !videoPlaying && (!post.videoUrl || videoFailed) && (
+          <span className="absolute bottom-4 right-4 rounded-full bg-paper/95 px-3 py-2 text-sm font-medium text-ink">Video på Instagram</span>
+        )}
+      </div>
+      <div className="p-6">
+        {published && <time dateTime={post.timestamp!} className="text-sm font-medium text-mur">{published}</time>}
+        {excerpt && <p className="mt-3 break-words text-base leading-7 text-ink/78">{excerpt}</p>}
+        <a
+          href={post.permalink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-block text-sm font-semibold underline underline-offset-4 hover:text-mur focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur"
+        >
+          Se innlegget på Instagram<span className="sr-only"> (åpnes i ny fane)</span>
+        </a>
+      </div>
     </article>
   );
 }
