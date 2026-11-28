@@ -90,6 +90,20 @@ test("keeps valid Instagram video sources for playback without exposing unrelate
     thumbnail_url: "https://scontent.fbcdn.net/cover.jpg",
   })] });
   assert.equal(blocked[0].videoUrl, undefined);
+
+  const extensionless = normalizeInstagramPosts({ data: [image({
+    media_type: "VIDEO",
+    media_url: "https://scontent.cdninstagram.com/o1/v/t2/f2/video-asset?signature=temporary",
+    thumbnail_url: "https://scontent.fbcdn.net/cover.jpg",
+  })] });
+  assert.equal(extensionless[0].videoUrl, "https://scontent.cdninstagram.com/o1/v/t2/f2/video-asset?signature=temporary");
+
+  const wrongMedia = normalizeInstagramPosts({ data: [image({
+    media_type: "VIDEO",
+    media_url: "https://scontent.fbcdn.net/photo.jpg",
+    thumbnail_url: "https://scontent.fbcdn.net/cover.jpg",
+  })] });
+  assert.equal(wrongMedia[0].videoUrl, undefined);
 });
 
 test("an album beginning with video keeps that video's real cover", () => {
@@ -194,7 +208,7 @@ test("requests only the configured account, keeps the token in a header and retu
   assert.equal(requestedUrl.toString().includes(secret), false);
   assert.equal(new Headers(requestedOptions.headers).get("authorization"), `Bearer ${secret}`);
   assert.equal(requestedOptions.redirect, "error");
-  assert.equal(requestedOptions.next.revalidate, 3600);
+  assert.equal(requestedOptions.next.revalidate, 300);
   assert.ok(requestedOptions.signal instanceof AbortSignal);
   assert.equal(JSON.stringify(posts).includes(secret), false);
 });
