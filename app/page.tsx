@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Visit from "./components/Visit";
 import { caroline } from "./data/caroline";
-import { ArrowUpRight, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, Sparkles } from "lucide-react";
 import InstagramCarousel from "./components/InstagramCarousel";
 import BrandWordmark from "./components/BrandWordmark";
+import MobileNavigation from "./components/MobileNavigation";
 import { Treatments, TreatmentPrices } from "./components/Treatments";
 
 const bookingUrl = process.env.NEXT_PUBLIC_TIMMA_URL ?? "https://bestill.timma.no/reservation/bedrehverdag";
@@ -20,7 +21,7 @@ function ActionLink({ href, children, className = "" }: { href: string; children
       className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
     >
       {children}
-      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      {href.startsWith("/") ? <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-0.5" /> : <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
     </a>
   );
 }
@@ -55,13 +56,17 @@ export default function Home() {
           <a href="#topp" aria-label="Nygren Massasje – til toppen" className="shrink-0">
             <BrandWordmark />
           </a>
-          <nav aria-label="Hovedmeny" className="hidden items-center gap-8 text-sm font-medium text-ink/80 lg:flex">
+          <nav aria-label="Hovedmeny" className="hidden items-center gap-6 text-sm font-medium text-ink/80 lg:flex xl:gap-8">
             <a href="#behandlinger" className="transition hover:text-ink">Behandlinger</a>
+            <a href="#priser" className="transition hover:text-ink">Priser</a>
             <a href="#om" className="transition hover:text-ink">Om Caroline</a>
-            <a href="#instagram" className="transition hover:text-ink">Instagram</a>
+            <a href="#finn-frem" className="transition hover:text-ink">Finn frem</a>
             <a href="/kontakt" className="transition hover:text-ink">Kontakt</a>
           </nav>
-          <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+            <MobileNavigation />
+          </div>
         </div>
       </header>
 
