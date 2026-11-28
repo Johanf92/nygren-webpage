@@ -80,12 +80,23 @@ For detaljer om Instagram, se [INSTAGRAM-OPPSETT.md](INSTAGRAM-OPPSETT.md).
 ```bash
 npm run typecheck
 npm run test:instagram
+npm run test:contact
 npm run build
 ```
 
 Deretter: sjekk forsiden og kontaktsiden på både mobil og desktop, prøv Timma-lenkene, bla i Instagram-karusellen, og se at ingen horisontal scrollbar vises for hele siden.
 
 Bruk `git status` før du committer. Midlertidige testfiler, spesielt `test-instagram.mjs`, skal ikke legges til Git.
+
+## Kontaktskjema
+
+Kontaktsiden sender meldingen gjennom `app/api/contact/route.ts` via Resend. Ingen API-nøkkel sendes til nettleseren. Mottakeren er e-postadressen i `app/data/caroline.ts`; besøkendes e-post brukes som `reply_to`, slik at Caroline kan svare direkte.
+
+1. Opprett en Resend-konto på https://resend.com og verifiser et domene du kontrollerer under Domains.
+2. Opprett en API-nøkkel for e-postsending.
+3. Legg `RESEND_API_KEY` og `CONTACT_FROM_EMAIL` (for eksempel `Nygren Massasje <kontakt@dittdomene.no>`) i `.env.local` og i hostingens servermiljø. Bruk en avsender på det verifiserte domenet.
+4. Start utviklingsserveren på nytt og send en reell test fra `/kontakt`. Kontroller at meldingen kommer til Carolines innboks, at du kan svare direkte, og at feil vises tydelig.
+5. Før offentlig drift: vurder en CAPTCHA/Turnstile-løsning med varig rate-limiter. Den innebygde enkle begrensningen er ikke tilstrekkelig mot målrettet spam på serverless hosting.
 
 ## Publisering
 
@@ -96,7 +107,7 @@ Et vanlig oppsett er GitHub for kildekoden og en Next.js-kompatibel hostingplatt
 1. Koble GitHub-repositoriet til hostingleverandøren.
 2. Legg `INSTAGRAM_API_HOST`, `INSTAGRAM_API_VERSION`, `INSTAGRAM_USER_ID` og `INSTAGRAM_ACCESS_TOKEN` inn som hemmelige miljøvariabler i hostingens innstillinger.
 3. Legg eventuelle `NEXT_PUBLIC_`-lenker inn som offentlige miljøvariabler.
-4. Publiser, test `/api/instagram`, bilder, lenker og mobilvisning på det faktiske domenet.
+4. Publiser, test `/api/instagram`, kontaktskjemaets faktiske e-postlevering, bilder, lenker og mobilvisning på det faktiske domenet.
 5. Koble til eget domene og kontroller HTTPS, metainformasjon og tilgjengelighet.
 
 Ingen hemmeligheter skal lastes opp fra `.env.local` til GitHub.
@@ -106,7 +117,7 @@ Ingen hemmeligheter skal lastes opp fra `.env.local` til GitHub.
 - Caroline må godkjenne behandlingsbeskrivelser, priser, faglige påstander og informasjon om klinikken.
 - Fyll inn bekreftet gateadresse og postadresse i `app/data/caroline.ts`.
 - Gavekortknappen bruker foreløpig Timma-bookingadressen som reserve. Sett riktig `NEXT_PUBLIC_GIFTCARD_URL` når den er bekreftet.
-- Kontaktskjemaet sender **ikke** meldinger fra serveren. Det åpner den besøkendes e-postprogram.
+- Kontaktskjemaet har serverbasert innsending, men sender først når Resend er konfigurert. Det vil ellers vise en tydelig feilmelding og e-postlenke. Før publisering må et avsenderdomene verifiseres i Resend og `RESEND_API_KEY` samt `CONTACT_FROM_EMAIL` legges inn som hemmelige miljøvariabler. Test faktisk mottak og svaradresse. En honeypot og enkel minnebasert begrensning finnes, men for offentlig drift bør det også settes opp robust spam-/botbeskyttelse (f.eks. Turnstile og delt rate-limiter).
 - Kontroller hvilken type Instagram-token som er opprettet, og hvordan den fornyes. Automatisk fornyelse er ikke implementert.
 - Avspilling av Instagram-videoer skjer bare direkte dersom API-et returnerer en videoadresse. Andre videoer lenker tydelig til Instagram.
 
