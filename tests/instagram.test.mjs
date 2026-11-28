@@ -75,6 +75,23 @@ test("uses a video's thumbnail, never its movie URL", () => {
   assert.deepEqual(normalizeInstagramPosts({ data: [image({ media_type: "VIDEO" })] }), []);
 });
 
+test("keeps valid Instagram video sources for playback without exposing unrelated domains", () => {
+  const playable = normalizeInstagramPosts({ data: [image({
+    media_type: "VIDEO",
+    media_url: "https://video.fbcdn.net/video.mp4?signature=temporary",
+    thumbnail_url: "https://scontent.fbcdn.net/cover.jpg",
+    permalink: "https://www.instagram.com/reel/Example_01/",
+  })] });
+  assert.equal(playable[0].videoUrl, "https://video.fbcdn.net/video.mp4?signature=temporary");
+
+  const blocked = normalizeInstagramPosts({ data: [image({
+    media_type: "VIDEO",
+    media_url: "https://untrusted.example/video.mp4",
+    thumbnail_url: "https://scontent.fbcdn.net/cover.jpg",
+  })] });
+  assert.equal(blocked[0].videoUrl, undefined);
+});
+
 test("an album beginning with video keeps that video's real cover", () => {
   const posts = normalizeInstagramPosts({ data: [image({
     media_type: "CAROUSEL_ALBUM",
