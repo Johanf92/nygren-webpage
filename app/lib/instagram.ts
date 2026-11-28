@@ -1,6 +1,7 @@
 export type InstagramPost = {
   id: string;
   imageUrl: string;
+  videoUrl?: string;
   permalink: string;
   caption: string;
   mediaType: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
@@ -101,6 +102,23 @@ function imageUrl(value: unknown): string | null {
   return url.toString();
 }
 
+function videoUrl(value: unknown): string | null {
+  const url = parseHttpsUrl(value);
+  if (!url) return null;
+  const allowedHost = ["cdninstagram.com", "fbcdn.net"].some(
+    (host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
+  );
+  if (!allowedHost) return null;
+  // Only expose actual video CDN assets, never arbitrary external URLs.
+  try {
+    if (!/\\.(?:mp4|m4v|mov|webm)$/i.test(decodeURIComponent(url.pathname))) return null;
+  } catch {
+    return null;
+  }
+  url.hash = "";
+  return url.toString();
+}
+
 function postPermalink(value: unknown): string | null {
   const url = parseHttpsUrl(value);
   if (!url || (url.hostname !== "instagram.com" && url.hostname !== "www.instagram.com")) return null;
@@ -153,6 +171,7 @@ export function normalizeInstagramPosts(payload: unknown): InstagramPost[] {
     posts.push({
       id: media.id,
       imageUrl: preview,
+      ...(mediaType === "VIDEO" && videoUrl(media.media_url) ? { videoUrl: videoUrl(media.media_url)! } : {}),
       permalink,
       caption: typeof media.caption === "string" ? media.caption : "",
       mediaType,
