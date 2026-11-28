@@ -111,7 +111,7 @@ function videoUrl(value: unknown): string | null {
   if (!allowedHost) return null;
   // Only expose actual video CDN assets, never arbitrary external URLs.
   try {
-    if (!/\\.(?:mp4|m4v|mov|webm)$/i.test(decodeURIComponent(url.pathname))) return null;
+    if (!/\.(?:mp4|m4v|mov|webm)$/i.test(decodeURIComponent(url.pathname))) return null;
   } catch {
     return null;
   }
