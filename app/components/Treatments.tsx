@@ -1,3 +1,6 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
 import { formatPrice, treatmentCategories } from "../data/treatments";
 
@@ -7,6 +10,25 @@ const cardStyles = [
   "bg-leire text-ink",
   "bg-tre text-ink",
 ];
+
+function revealPriceCategory(event: MouseEvent<HTMLAnchorElement>) {
+  // Keep the browser's normal behavior for opening links in a new tab/window.
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const target = document.getElementById(event.currentTarget.hash.slice(1));
+  const selected = target?.querySelector<HTMLDetailsElement>("details");
+  if (!target || !selected) return;
+
+  // Update the layout before the anchor's native scroll runs. Only price lists
+  // are affected; the treatment cards' separate "Les mer" sections stay as they are.
+  target.closest("#priser")?.querySelectorAll<HTMLDetailsElement>("details").forEach((details) => {
+    details.open = details === selected;
+  });
+
+  window.requestAnimationFrame(() => {
+    selected.querySelector("summary")?.focus({ preventScroll: true });
+  });
+}
 
 export function Treatments() {
   return (
@@ -42,7 +64,7 @@ export function Treatments() {
                 </details>
               ) : null}
 
-              <a href={`#priser-${category.id}`} className="mt-8 inline-flex min-h-11 items-center gap-2 self-start border-b border-current pb-1 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4">
+              <a href={`#priser-${category.id}`} onClick={revealPriceCategory} className="mt-8 inline-flex min-h-11 items-center gap-2 self-start border-b border-current pb-1 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4">
                 Se behandlinger og priser <ArrowDown aria-hidden="true" className="size-4" />
               </a>
             </article>
@@ -66,7 +88,7 @@ export function TreatmentPrices({ bookingUrl }: { bookingUrl: string }) {
         <div className="min-w-0">
           {treatmentCategories.map((category, index) => (
             <div id={`priser-${category.id}`} key={category.id} className="scroll-mt-4 border-b border-ink/20 first:border-t">
-              <details open={index === 0} className="group">
+              <details name="treatment-prices" open={index === 0} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
                   <h3 className="font-serif text-3xl">{category.name}</h3>
                   <ChevronDown aria-hidden="true" className="size-5 shrink-0 transition-transform group-open:rotate-180" />
