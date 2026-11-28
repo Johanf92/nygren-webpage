@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Camera, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Camera, Play, X } from "lucide-react";
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import type { InstagramPost } from "../lib/instagram";
 
@@ -74,6 +75,37 @@ function InstagramEmbed({ permalink }: { permalink: string }) {
   );
 }
 
+function InstagramVideoDialog({ permalink, onClose }: { permalink: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 p-3 sm:p-6" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div role="dialog" aria-modal="true" aria-label="Instagram-video" className="flex max-h-[95dvh] w-full max-w-[430px] flex-col overflow-hidden rounded-2xl bg-paper shadow-2xl">
+        <div className="flex shrink-0 items-center justify-between border-b border-ink/10 px-4 py-3">
+          <span className="text-sm font-semibold text-ink">Video fra Nygren Massasje</span>
+          <button type="button" onClick={onClose} aria-label="Lukk video" className="grid size-10 place-items-center rounded-full hover:bg-leire focus-visible:outline-2 focus-visible:outline-mur"><X aria-hidden="true" className="size-5" /></button>
+        </div>
+        <div className="min-h-0 overflow-y-auto">
+          <InstagramEmbed permalink={permalink} />
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+
 function InstagramPostCard({ post }: { post: InstagramPost }) {
   const [imageFailed, setImageFailed] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
@@ -86,7 +118,7 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
 
   return (
     <article className="w-[82vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-paper sm:w-[430px] lg:w-[calc((100%_-_2.5rem)/3)]">
-      {embedRequested ? <InstagramEmbed permalink={post.permalink} /> : <div className="relative aspect-[4/5] overflow-hidden bg-leire">
+      <div className="relative aspect-[4/5] overflow-hidden bg-leire">
         {videoPlaying && post.videoUrl && !videoFailed ? (
           <video
             className="absolute inset-0 size-full object-contain bg-black"
@@ -138,7 +170,7 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
             </span>
           </button>
         )}
-      </div>}
+      </div>
       <div className="p-6">
         {published && <time dateTime={post.timestamp!} className="text-sm font-medium text-mur">{published}</time>}
         {excerpt && <p className="mt-3 break-words text-base leading-7 text-ink/78">{excerpt}</p>}
@@ -151,6 +183,7 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
           Se innlegget på Instagram<span className="sr-only"> (åpnes i ny fane)</span>
         </a>
       </div>
+      {embedRequested && <InstagramVideoDialog permalink={post.permalink} onClose={() => setEmbedRequested(false)} />}
     </article>
   );
 }
