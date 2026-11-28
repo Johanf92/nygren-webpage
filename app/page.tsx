@@ -15,8 +15,8 @@ function ActionLink({ href, children, className = "" }: { href: string; children
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={href.startsWith("/") ? undefined : "_blank"}
+      rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
       className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
     >
       {children}
@@ -28,7 +28,7 @@ function ActionLink({ href, children, className = "" }: { href: string; children
 function BookingLink({ className = "" }: { className?: string }) {
   return (
     <ActionLink
-      href={bookingUrl}
+      href="/bestill"
       className={`bg-mur text-paper hover:bg-mur-dark focus-visible:outline-mur ${className}`}
     >
       Bestill time
@@ -103,7 +103,7 @@ export default function Home() {
       </section>
 
       <Treatments />
-      <TreatmentPrices bookingUrl={bookingUrl} />
+      <TreatmentPrices bookingUrl="/bestill" />
 
       <section id="om" className="grid bg-leire text-ink lg:grid-cols-2">
         <div className="relative min-h-[440px] lg:min-h-[720px]">
