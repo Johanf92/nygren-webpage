@@ -35,7 +35,7 @@ export default function Visit() {
           </a>
         </div>
 
-        <figure className="min-w-0 overflow-hidden rounded-3xl border border-ink/10 bg-paper">
+        <figure className="min-w-0 overflow-hidden rounded-3xl border border-mur/20 bg-paper shadow-[0_10px_22px_-6px_rgba(77,46,30,0.15)]">
           <iframe
             src={caroline.mapEmbedUrl}
             title="Google Maps: Nygren Massasje på Tolvsrød Torg"
