@@ -15,7 +15,7 @@ export default function ContactPage() {
   const bookingUrl = process.env.NEXT_PUBLIC_TIMMA_URL ?? "https://bestill.timma.no/reservation/bedrehverdag";
 
   return (
-    <main className="min-h-screen bg-sand text-ink">
+    <main className="flex min-h-screen flex-col bg-sand text-ink">
       <header className="border-b border-ink/10 bg-paper">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link href="/" aria-label="Nygren Massasje – forsiden" className="min-w-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur">
@@ -27,18 +27,20 @@ export default function ContactPage() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-6xl items-start gap-8 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-24 lg:pt-20">
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-24 lg:pt-20">
         <section aria-labelledby="contact-title" className="min-w-0">
-          {caroline.portrait && (
-            <Image
-              src={caroline.portrait}
-              alt="Caroline Nygren"
-              width={88}
-              height={88}
-              className="size-20 rounded-full border border-mur/20 object-cover object-[center_25%] shadow-sm sm:size-22"
-            />
-          )}
-          <h1 id="contact-title" className="mt-5 font-serif text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.05] tracking-[-0.035em]">Kontakt Caroline</h1>
+          <div className="flex items-center gap-4 sm:gap-5">
+            <h1 id="contact-title" className="min-w-0 font-serif text-[clamp(2.35rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.035em]">Kontakt Caroline</h1>
+            {caroline.portrait && (
+              <Image
+                src={caroline.portrait}
+                alt="Caroline Nygren"
+                width={80}
+                height={80}
+                className="size-14 shrink-0 rounded-full border border-mur/20 object-cover object-[center_25%] shadow-sm sm:size-20"
+              />
+            )}
+          </div>
           <p className="mt-4 max-w-md text-lg leading-8 text-muted-ink">Har du spørsmål om behandlingene eller besøket ditt? Send meg gjerne en melding.</p>
 
           <div className="mt-7 divide-y divide-ink/10 rounded-2xl border border-mur/15 bg-paper/75 px-4 sm:px-5">
@@ -76,6 +78,15 @@ export default function ContactPage() {
           <ContactForm />
         </section>
       </div>
+      <footer className="mt-auto bg-ink px-5 py-8 text-paper/75 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <Link href="/" aria-label="Nygren Massasje – forsiden" className="self-start rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper">
+            <BrandWordmark light />
+          </Link>
+          <a href={`mailto:${caroline.email}`} className="break-all underline-offset-4 hover:text-paper hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper">{caroline.email}</a>
+          <p>© {new Date().getFullYear()} Caroline Nygren</p>
+        </div>
+      </footer>
     </main>
   );
 }
