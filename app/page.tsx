@@ -5,6 +5,7 @@ import { caroline } from "./data/caroline";
 import { ArrowUpRight, Mail, Sparkles } from "lucide-react";
 import InstagramCarousel from "./components/InstagramCarousel";
 import BrandWordmark from "./components/BrandWordmark";
+import MobileMenu from "./components/MobileMenu";
 import { Treatments, TreatmentPrices } from "./components/Treatments";
 
 const bookingUrl = process.env.NEXT_PUBLIC_TIMMA_URL ?? "https://bestill.timma.no/reservation/bedrehverdag";
@@ -48,20 +49,31 @@ function GiftCardLink({ className = "" }: { className?: string }) {
 }
 
 export default function Home() {
+  const navigationLinks = [
+    { href: "#behandlinger", label: "Behandlinger" },
+    { href: "#om", label: "Om Caroline" },
+    { href: "#instagram", label: "Instagram" },
+    { href: "/kontakt", label: "Kontakt" },
+  ].map(({ href, label }) => (
+    <a key={href} href={href} className="block rounded-lg px-3 py-3 font-medium text-ink/80 transition hover:bg-leire hover:text-ink focus-visible:outline-2 focus-visible:outline-ink lg:p-0 lg:text-sm lg:hover:bg-transparent">
+      {label}
+    </a>
+  ));
+
   return (
     <main className="overflow-hidden bg-paper text-ink">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12">
-          <a href="#topp" aria-label="Nygren Massasje – til toppen" className="shrink-0">
-            <BrandWordmark />
+        <div className="mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-2 px-3 py-4 min-[360px]:px-5 sm:px-8 lg:gap-3 lg:px-12">
+          <a href="#topp" aria-label="Nygren Massasje – til toppen" className="min-w-0">
+            <BrandWordmark className="max-w-full" />
           </a>
-          <nav aria-label="Hovedmeny" className="hidden items-center gap-8 text-sm font-medium text-ink/80 lg:flex">
-            <a href="#behandlinger" className="transition hover:text-ink">Behandlinger</a>
-            <a href="#om" className="transition hover:text-ink">Om Caroline</a>
-            <a href="#instagram" className="transition hover:text-ink">Instagram</a>
-            <a href="/kontakt" className="transition hover:text-ink">Kontakt</a>
+          <nav aria-label="Hovedmeny" className="hidden items-center gap-8 lg:flex">
+            {navigationLinks}
           </nav>
-          <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+          <div className="flex shrink-0 items-center gap-2">
+            <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+            <MobileMenu>{navigationLinks}</MobileMenu>
+          </div>
         </div>
       </header>
 
