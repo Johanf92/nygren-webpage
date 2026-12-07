@@ -72,7 +72,12 @@ export default function Home() {
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
-            <MobileMenu>{navigationLinks}</MobileMenu>
+            <MobileMenu>
+              {navigationLinks}
+              <div className="mt-2 border-t border-ink/10 pb-2 pt-3">
+                <BookingLink className="w-full" />
+              </div>
+            </MobileMenu>
           </div>
         </div>
       </header>
