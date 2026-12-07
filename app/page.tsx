@@ -5,6 +5,7 @@ import { caroline } from "./data/caroline";
 import { ArrowUpRight, Mail, Sparkles } from "lucide-react";
 import InstagramCarousel from "./components/InstagramCarousel";
 import BrandWordmark from "./components/BrandWordmark";
+import MobileMenu from "./components/MobileMenu";
 import { Treatments, TreatmentPrices } from "./components/Treatments";
 
 const bookingUrl = process.env.NEXT_PUBLIC_TIMMA_URL ?? "https://bestill.timma.no/reservation/bedrehverdag";
@@ -48,20 +49,38 @@ function GiftCardLink({ className = "" }: { className?: string }) {
 }
 
 export default function Home() {
+  const navigationLinks = [
+    { href: "#behandlinger", label: "Behandlinger" },
+    { href: "#om", label: "Om Caroline" },
+    { href: "#instagram", label: "Instagram" },
+    { href: "/kontakt", label: "Kontakt" },
+  ].map(({ href, label }) => (
+    <a key={href} href={href} className="block rounded-lg px-3 py-3 font-medium text-ink/80 transition hover:bg-leire hover:text-ink focus-visible:outline-2 focus-visible:outline-ink lg:p-0 lg:text-sm lg:hover:bg-transparent">
+      {label}
+    </a>
+  ));
+
   return (
     <main className="overflow-hidden bg-paper text-ink">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12">
-          <a href="#topp" aria-label="Nygren Massasje – til toppen" className="shrink-0">
-            <BrandWordmark />
+        <div className="mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-2 px-3 py-4 min-[360px]:px-5 sm:px-8 lg:gap-3 lg:px-12">
+          <a href="#topp" aria-label="Nygren Massasje – til toppen" className="min-w-0">
+            <BrandWordmark className="max-w-full" />
           </a>
-          <nav aria-label="Hovedmeny" className="hidden items-center gap-8 text-sm font-medium text-ink/80 lg:flex">
-            <a href="#behandlinger" className="transition hover:text-ink">Behandlinger</a>
-            <a href="#om" className="transition hover:text-ink">Om Caroline</a>
-            <a href="#instagram" className="transition hover:text-ink">Instagram</a>
-            <a href="/kontakt" className="transition hover:text-ink">Kontakt</a>
+          <nav aria-label="Hovedmeny" className="hidden items-center gap-8 lg:flex">
+            {navigationLinks}
           </nav>
-          <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden lg:block">
+              <BookingLink className="!min-h-11 shrink-0 whitespace-nowrap !px-3 !py-2 sm:!px-4" />
+            </div>
+            <MobileMenu>
+              {navigationLinks}
+              <div className="mt-2 border-t border-ink/10 pb-2 pt-3">
+                <BookingLink className="w-full" />
+              </div>
+            </MobileMenu>
+          </div>
         </div>
       </header>
 
@@ -152,14 +171,15 @@ export default function Home() {
       <InstagramCarousel />
       <Visit />
 
-      <section id="kontakt" className="bg-mur px-5 py-24 text-paper sm:px-8 lg:px-12 lg:py-32">
+      <section id="kontakt" className="relative bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
+        <div aria-hidden="true" className="absolute inset-x-5 top-0 mx-auto h-px max-w-6xl bg-ink/15 sm:inset-x-8 lg:inset-x-12" />
         <div className="mx-auto max-w-[88rem] text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-sand">Klar for en pause?</p>
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-mur">Klar for en pause?</p>
           <h2 className="mx-auto mt-6 max-w-4xl font-serif text-[clamp(3.4rem,7vw,7rem)] leading-[1.04] tracking-[-0.04em]">La oss finne en time som passer.</h2>
-          <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-white/75">Bestill direkte på nett, eller ta kontakt dersom du lurer på hvilken behandling du skal velge.</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <BookingLink className="!bg-sand !text-ink hover:!bg-paper focus-visible:!outline-paper" />
-            <a href="/kontakt" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">
+          <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-muted-ink">Bestill direkte på nett, eller ta kontakt dersom du lurer på hvilken behandling du skal velge.</p>
+          <div className="mx-auto mt-9 flex max-w-xs flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
+            <BookingLink />
+            <a href="/kontakt" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/30 bg-paper px-6 py-3 text-[0.95rem] font-semibold text-ink transition hover:bg-leire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
               <Mail aria-hidden="true" className="size-4" /> Kontakt meg
             </a>
           </div>

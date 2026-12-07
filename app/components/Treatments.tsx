@@ -5,7 +5,7 @@ import { ArrowDown, ChevronDown } from "lucide-react";
 import { formatPrice, treatmentCategories } from "../data/treatments";
 
 const cardStyles = [
-  "bg-mur text-sand",
+  "bg-mur/45 text-ink",
   "bg-keramikk text-ink",
   "bg-leire text-ink",
   "bg-tre text-ink",
@@ -34,16 +34,17 @@ export function Treatments() {
   return (
     <section id="behandlinger" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-[88rem]">
-        <div className="mb-12 grid gap-5 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
+        <div className="mb-12 flex flex-col items-center gap-4 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-mur">Behandlinger</p>
-          <h2 className="max-w-4xl font-serif text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl">
+          <h2 className="max-w-4xl text-balance font-serif text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl">
             Gi deg en bedre hverdag.
           </h2>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {treatmentCategories.map((category, index) => (
-            <article key={category.id} className={`flex flex-col rounded-[2rem] p-7 sm:p-10 ${cardStyles[index]}`}>
+            <article key={category.id} className={`flex flex-col rounded-[2rem] border border-mur/20 p-7 shadow-[0_3px_6px_rgba(77,46,30,0.07),0_12px_24px_-6px_rgba(77,46,30,0.22)] sm:p-10 ${cardStyles[index]}`}>
               <span className="text-sm uppercase tracking-[0.2em]">{String(index + 1).padStart(2, "0")}</span>
+              {index === 0 && <span aria-hidden="true" className="mt-5 h-0.5 w-10 rounded-full bg-mur" />}
               <h3 className="mt-5 font-serif text-4xl leading-tight tracking-[-0.03em] sm:text-5xl">{category.name}</h3>
               <p className="mt-5 max-w-xl text-lg leading-8">{category.description}</p>
               {category.longDescription?.length ? (
