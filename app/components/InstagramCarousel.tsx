@@ -150,7 +150,7 @@ export default function InstagramCarousel() {
           )}
         </div>
         {posts.length > 0 ? (
-          <div id="instagram-posts" ref={track} className="scrollbar-none flex w-full min-w-0 snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain">
+          <div id="instagram-posts" ref={track} className="scrollbar-none relative flex w-full min-w-0 snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain">
             {posts.map((post) => <InstagramPostCard key={post.id} post={post} />)}
           </div>
         ) : (
