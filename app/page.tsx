@@ -171,7 +171,8 @@ export default function Home() {
       <InstagramCarousel />
       <Visit />
 
-      <section id="kontakt" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
+      <section id="kontakt" className="relative bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
+        <div aria-hidden="true" className="absolute inset-x-5 top-0 mx-auto h-px max-w-6xl bg-ink/15 sm:inset-x-8 lg:inset-x-12" />
         <div className="mx-auto max-w-[88rem] text-center">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-mur">Klar for en pause?</p>
           <h2 className="mx-auto mt-6 max-w-4xl font-serif text-[clamp(3.4rem,7vw,7rem)] leading-[1.04] tracking-[-0.04em]">La oss finne en time som passer.</h2>
