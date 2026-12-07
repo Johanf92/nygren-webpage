@@ -5,7 +5,7 @@ import { ArrowDown, ChevronDown } from "lucide-react";
 import { formatPrice, treatmentCategories } from "../data/treatments";
 
 const cardStyles = [
-  "bg-mur text-sand",
+  "bg-mur/45 text-ink",
   "bg-keramikk text-ink",
   "bg-leire text-ink",
   "bg-tre text-ink",
