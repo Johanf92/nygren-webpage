@@ -27,20 +27,9 @@ export default function ContactPage() {
         </div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-24 lg:pt-20">
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-7 lg:pb-24 lg:pt-20">
         <section aria-labelledby="contact-title" className="min-w-0">
-          <div className="flex items-center gap-4 sm:gap-5">
-            <h1 id="contact-title" className="min-w-0 font-serif text-[clamp(2.35rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.035em]">Kontakt Caroline</h1>
-            {caroline.portrait && (
-              <Image
-                src={caroline.portrait}
-                alt="Caroline Nygren"
-                width={80}
-                height={80}
-                className="size-14 shrink-0 rounded-full border border-mur/20 object-cover object-[center_25%] shadow-sm sm:size-20"
-              />
-            )}
-          </div>
+          <h1 id="contact-title" className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.035em]">Kontakt Caroline</h1>
           <p className="mt-4 max-w-md text-lg leading-8 text-muted-ink">Har du spørsmål om behandlingene eller besøket ditt? Send meg gjerne en melding.</p>
 
           <div className="mt-7 divide-y divide-ink/10 rounded-2xl border border-mur/15 bg-paper/75 px-4 sm:px-5">
@@ -73,10 +62,22 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section aria-labelledby="message-title" className="min-w-0 rounded-[2rem] border border-mur/20 bg-paper p-5 shadow-[0_12px_28px_-10px_rgba(77,46,30,0.18)] sm:p-8 lg:p-10">
+        <section aria-labelledby="message-title" className="min-w-0 rounded-[2rem] border border-mur/20 bg-paper p-5 shadow-[0_12px_28px_-10px_rgba(77,46,30,0.18)] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-10">
           <h2 id="message-title" className="font-serif text-3xl tracking-[-0.02em] sm:text-4xl">Din henvendelse</h2>
           <ContactForm />
         </section>
+
+        {caroline.portrait && (
+          <div className="relative aspect-[2/1] overflow-hidden rounded-[2rem] border border-mur/20 bg-leire shadow-[0_12px_28px_-10px_rgba(77,46,30,0.22)] lg:col-start-1 lg:row-start-2">
+            <Image
+              src={caroline.portrait}
+              alt="Caroline Nygren i behandlingsrommet"
+              fill
+              sizes="(min-width: 1152px) 465px, (min-width: 1024px) 41vw, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+              className="object-cover object-[center_23%]"
+            />
+          </div>
+        )}
       </div>
       <footer className="mt-auto bg-ink px-5 py-8 text-paper/75 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
