@@ -64,7 +64,19 @@ export default function ContactPage() {
 
         <section aria-labelledby="message-title" className="min-w-0 rounded-[2rem] border border-mur/20 bg-paper p-5 shadow-[0_12px_28px_-10px_rgba(77,46,30,0.18)] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-10">
           <h2 id="message-title" className="font-serif text-3xl tracking-[-0.02em] sm:text-4xl">Din henvendelse</h2>
-          <ContactForm />
+          {process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL ? (
+            <ContactForm />
+          ) : (
+            <div className="mt-6 space-y-4">
+              <p className="leading-7 text-muted-ink">Kontaktskjemaet er under klargjøring. Du kan gjerne sende Caroline en e-post.</p>
+              <a
+                href={`mailto:${caroline.email}`}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-mur px-5 py-3 font-semibold text-paper transition hover:bg-mur-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mur"
+              >
+                <Mail aria-hidden="true" className="size-4" /> Send e-post til Caroline
+              </a>
+            </div>
+          )}
         </section>
 
         {caroline.portrait && (
