@@ -44,6 +44,7 @@ export function Treatments() {
           {treatmentCategories.map((category, index) => (
             <article key={category.id} className={`flex flex-col rounded-[2rem] p-7 sm:p-10 ${cardStyles[index]}`}>
               <span className="text-sm uppercase tracking-[0.2em]">{String(index + 1).padStart(2, "0")}</span>
+              {index === 0 && <span aria-hidden="true" className="mt-5 h-0.5 w-10 rounded-full bg-mur" />}
               <h3 className="mt-5 font-serif text-4xl leading-tight tracking-[-0.03em] sm:text-5xl">{category.name}</h3>
               <p className="mt-5 max-w-xl text-lg leading-8">{category.description}</p>
               {category.longDescription?.length ? (
