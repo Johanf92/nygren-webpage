@@ -3,7 +3,8 @@ import { caroline } from "../data/caroline";
 
 export default function Visit() {
   return (
-    <section id="finn-frem" aria-labelledby="visit-heading" className="bg-sand px-5 py-20 text-ink sm:px-8 lg:px-12">
+    <section id="finn-frem" aria-labelledby="visit-heading" className="relative bg-sand px-5 py-20 text-ink sm:px-8 lg:px-12">
+      <div aria-hidden="true" className="absolute inset-x-5 top-0 mx-auto h-px max-w-6xl bg-ink/15 sm:inset-x-8 lg:inset-x-12" />
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-14">
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-mur">Velkommen til</p>
