@@ -171,14 +171,14 @@ export default function Home() {
       <InstagramCarousel />
       <Visit />
 
-      <section id="kontakt" className="bg-mur px-5 py-24 text-paper sm:px-8 lg:px-12 lg:py-32">
+      <section id="kontakt" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[88rem] text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-sand">Klar for en pause?</p>
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-mur">Klar for en pause?</p>
           <h2 className="mx-auto mt-6 max-w-4xl font-serif text-[clamp(3.4rem,7vw,7rem)] leading-[1.04] tracking-[-0.04em]">La oss finne en time som passer.</h2>
-          <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-white/75">Bestill direkte på nett, eller ta kontakt dersom du lurer på hvilken behandling du skal velge.</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <BookingLink className="!bg-sand !text-ink hover:!bg-paper focus-visible:!outline-paper" />
-            <a href="/kontakt" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">
+          <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-muted-ink">Bestill direkte på nett, eller ta kontakt dersom du lurer på hvilken behandling du skal velge.</p>
+          <div className="mx-auto mt-9 flex max-w-xs flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
+            <BookingLink />
+            <a href="/kontakt" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/30 bg-paper px-6 py-3 text-[0.95rem] font-semibold text-ink transition hover:bg-leire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
               <Mail aria-hidden="true" className="size-4" /> Kontakt meg
             </a>
           </div>
