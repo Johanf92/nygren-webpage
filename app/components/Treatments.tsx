@@ -34,9 +34,9 @@ export function Treatments() {
   return (
     <section id="behandlinger" className="bg-sand px-5 py-24 text-ink sm:px-8 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-[88rem]">
-        <div className="mb-12 grid gap-5 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
+        <div className="mb-12 flex flex-col items-center gap-4 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-mur">Behandlinger</p>
-          <h2 className="max-w-4xl font-serif text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl">
+          <h2 className="max-w-4xl text-balance font-serif text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl">
             Gi deg en bedre hverdag.
           </h2>
         </div>
