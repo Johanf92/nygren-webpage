@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -10,11 +11,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Generate HTML with a fresh script nonce per document request.
+  await connection();
   return (
     <html lang="nb">
       <body className="antialiased">{children}</body>
