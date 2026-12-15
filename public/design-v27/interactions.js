@@ -11,12 +11,25 @@ all('nav a').forEach(a=>a.classList.toggle('active',!!section&&a.hash==='#'+sect
 addEventListener('scroll',update,{passive:true});update()
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}))
 all('.split>div:not(.gift),form').forEach(el=>observer.observe(el))
+let focusForm=false
+function focusName(){
+ const field=q('#contact-name')
+ field.focus({preventScroll:true})
+ field.scrollIntoView({block:'center',behavior:'instant'})
+}
+all('[data-contact-link]').forEach(link=>link.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ if(location.hash==='#kontakt')focusName()
+ else {focusForm=true;location.hash='kontakt'}
+}))
 function route(){
  const contact=location.hash==='#kontakt'
  document.body.classList.toggle('contact',contact);q('#toplink').href=contact?'#kontakt':'#'
  document.title=contact?'Kontakt Caroline · Nygren Massasje':'Nygren Massasje · Tolvsrød Torg'
  const dest=document.getElementById(location.hash.slice(1))
- if(contact){q('#kontakt h1').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
+ if(contact&&focusForm){focusForm=false;focusName()}
+ else if(contact){q('#kontakt h1').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
  else if(dest)dest.scrollIntoView({behavior:'instant'})
  else scrollTo({top:0,behavior:'instant'})
  update()

@@ -77,7 +77,7 @@ export default function ContactForm({ preview = false }: { preview?: boolean }) 
     </fieldset>
     <label hidden aria-hidden="true">Nettside<input name="website" tabIndex={-1} autoComplete="off" /></label>
     <div className={preview ? "fields" : "grid gap-5"}>
-      <label>Navn<input className={field} name="person" autoComplete="name" placeholder="Ditt navn" required maxLength={80} readOnly={busy} /></label>
+      <label>Navn<input className={field} id="contact-name" name="person" autoComplete="name" placeholder="Ditt navn" required maxLength={80} readOnly={busy} /></label>
       <label>E-post<input className={field} name="email" type="email" autoComplete="email" placeholder="din@epost.no" required maxLength={160} readOnly={busy} /></label>
     </div>
     <label>Melding<textarea className={field} name="message" required maxLength={650} rows={4} placeholder="Hva lurer du på?" value={message} onChange={e => setMessage(e.target.value)} readOnly={busy} /></label>

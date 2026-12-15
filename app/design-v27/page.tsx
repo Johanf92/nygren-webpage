@@ -289,7 +289,7 @@ button svg,a svg{display:inline-block}
         </div>
       </main>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: footer }} />
-      <Script src="/design-v27/interactions.js" strategy="afterInteractive" />
+      <Script src="/design-v27/interactions.js?v=contact2" strategy="afterInteractive" />
     </>
   );
 }

@@ -33,7 +33,7 @@ export default function ContactPage() {
           <p className="mt-4 max-w-md text-lg leading-8 text-muted-ink">Har du spørsmål om behandlingene eller besøket ditt? Send meg gjerne en melding.</p>
 
           <div className="mt-7 divide-y divide-ink/10 rounded-2xl border border-mur/15 bg-paper/75 px-4 sm:px-5">
-            <a href={`mailto:${caroline.email}`} className="group flex min-h-16 items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-mur">
+            <a href="#contact-name" title="Skriv til Caroline i kontaktskjemaet" className="group flex min-h-16 items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-mur">
               <Mail aria-hidden="true" className="size-5 shrink-0 text-mur" />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold">E-post</span>
@@ -84,7 +84,7 @@ export default function ContactPage() {
           <Link href="/" aria-label="Nygren Massasje – forsiden" className="self-start rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper">
             <BrandWordmark light />
           </Link>
-          <a href={`mailto:${caroline.email}`} className="break-all underline-offset-4 hover:text-paper hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper">{caroline.email}</a>
+          <a href="#contact-name" title="Skriv til Caroline i kontaktskjemaet" className="break-all underline-offset-4 hover:text-paper hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper">{caroline.email}</a>
           <p>© {new Date().getFullYear()} Caroline Nygren</p>
         </div>
       </footer>

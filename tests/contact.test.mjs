@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { POST } from "../app/api/contact/route.ts";
@@ -40,4 +41,11 @@ test("contact preview", async t => {
   assert.equal((await send()).status,429);
   process.env.VERCEL_ENV="production";
   assert.equal((await send()).status,503);
+});
+
+test("Contact links and form submissions stay in the browser", async () => {
+  for (const path of ["app/design-v27/content.ts", "app/kontakt/page.tsx", "app/components/ContactForm.tsx", "public/design-v27/interactions.js"]) {
+    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /mailto:/i, path);
+  }
 });
