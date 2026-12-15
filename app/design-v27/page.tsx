@@ -1,6 +1,7 @@
+import ContactForm from "../components/ContactForm";
 import Script from "next/script";
 import InstagramCarousel from "../components/InstagramCarousel";
-import { header, before, after, footer } from "./content";
+import { header, before, after, intro, footer } from "./content";
 
 export const metadata = {
   title: "Nygren Massasje · Tolvsrød Torg",
@@ -193,6 +194,9 @@ legend{font:400 30px Baskerville,Georgia,serif;letter-spacing:-.035em;margin-bot
 #kontakt input:focus,#kontakt textarea:focus{outline:0;border-color:var(--rust);box-shadow:0 0 0 3px #92482e18}
 #kontakt small{font-size:13px;line-height:1.55;margin-top:-10px}
 #kontakt small:empty{display:none}
+#kontakt .notice{font-size:15px;padding:12px 16px;border-radius:10px;background:#e7efe1;color:#32442b;margin:0}
+#kontakt .notice.error{background:#f8e3da;color:#822d18}
+#kontakt form button:disabled{opacity:.68;cursor:wait}
 @media(max-width:930px){.fields{grid-template-columns:1fr}.topics span{padding:8px 12px}#kontakt{padding-inline:4%}}
 @media(max-width:760px){
 #kontakt{padding:18px 4% 30px}#home{margin:0 0 16px 4px}
@@ -273,7 +277,16 @@ button svg,a svg{display:inline-block}
       <main>
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: before }} />
         <InstagramCarousel />
-        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: after }} />
+        <div style={{ display: "contents" }}>
+          <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: after }} />
+          <section id="kontakt">
+            <a id="home" href="#">← Til forsiden</a>
+            <div className="letter">
+              <div className="intro" dangerouslySetInnerHTML={{ __html: intro }} />
+              <ContactForm preview />
+            </div>
+          </section>
+        </div>
       </main>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: footer }} />
       <Script src="/design-v27/interactions.js" strategy="afterInteractive" />

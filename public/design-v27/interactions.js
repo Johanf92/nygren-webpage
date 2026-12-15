@@ -24,19 +24,6 @@ function route(){
 addEventListener('hashchange',route);route()
 q('#toplink').onclick=e=>{e.preventDefault();scrollTo({top:0});q('header a').focus({preventScroll:true})}
 document.onkeydown=e=>{if(e.key==='Escape'&&nav.classList.contains('show')){toggle(false);menu.focus()}}
-const f=q('form')
-q('#ask').onclick=()=>{f.topic.value='Gavekort';setTopic()}
-function setTopic(){
-const field=f.message
-const prompts=['Hei Caroline! Jeg ønsker å kjøpe et gavekort. ','Hei Caroline! Jeg har et spørsmål om behandling. ']
-if(!field.value||prompts.includes(field.value))field.value=({Gavekort:prompts[0],Behandling:prompts[1]})[f.topic.value]||''
-}
-f.onchange=e=>{if(e.target.name==='topic')setTopic()}
-f.onsubmit=e=>{e.preventDefault()
-const enc=encodeURIComponent
-q('[role=status]').textContent='Hvis e-postappen ikke åpnes, kan du kopiere meldingen og sende den til bedrehverdagnygren@gmail.com.'
-location.href='mailto:bedrehverdagnygren@gmail.com?subject='+enc(f.topic.value+' – Nygren Massasje')+'&body='+enc(f.message.value+'\n\n'+f.person.value+'\n'+f.email.value)}
-
 const picker=q('#choose')
 all('a.book[href="https://bestill.timma.no/reservation/bedrehverdag"]').forEach(a=>{
  a.setAttribute('aria-haspopup','dialog')

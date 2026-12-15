@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     "base-uri 'none'",
     "frame-ancestors 'none'",
     "object-src 'none'",
-    // Both contact views open an email draft via JS. Never submit fields by GET.
+    // Both contact views use same-origin fetch. Block native form navigation.
     "form-action 'none'",
     `script-src 'self' 'nonce-${nonce}'${toolbar}`,
     "script-src-attr 'none'",
