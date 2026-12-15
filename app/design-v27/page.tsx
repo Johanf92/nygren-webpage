@@ -99,7 +99,8 @@ nav{font-size:14px}nav a+a{margin-left:clamp(16px,2vw,32px)}
 #kontakt{background:var(--bg);min-height:72vh;padding-block:9vw}
 #kontakt h1{font-size:clamp(40px,4.2vw,72px)}
 #kontakt .line{overflow-wrap:anywhere}
-body.contact main>div> :not(#kontakt),body.contact main>#instagram,body:not(.contact) #kontakt{display:none}
+#front{display:contents}
+body.contact #front,main:has(>#kontakt:target) #front,body:not(.contact) #kontakt:not(:target){display:none}
 @media(max-width:1023px){nav a+a{margin:0}h1{font-size:clamp(38px,10.8vw,66px)}h2{font-size:clamp(32px,8vw,44px)}p{font-size:16px}#visit{grid-template-columns:1fr 1fr;gap:4%}}
 @media(max-width:760px){#visit{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-block:44px}#visit iframe{height:222px}#kontakt{padding:44px 6% 60px}#instagram{padding-block:54px}summary{font-size:25px}.copy{padding-top:32px}}
 
@@ -275,18 +276,18 @@ button svg,a svg{display:inline-block}
 `}</style>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: header }} />
       <main>
-        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: before }} />
-        <InstagramCarousel />
-        <div style={{ display: "contents" }}>
+        <div id="front">
+          <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: before }} />
+          <InstagramCarousel />
           <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: after }} />
-          <section id="kontakt">
-            <a id="home" href="#">← Til forsiden</a>
-            <div className="letter">
-              <div className="intro" dangerouslySetInnerHTML={{ __html: intro }} />
-              <ContactForm preview />
-            </div>
-          </section>
         </div>
+        <section id="kontakt">
+          <a id="home" href="#">← Til forsiden</a>
+          <div className="letter">
+            <div className="intro" dangerouslySetInnerHTML={{ __html: intro }} />
+            <ContactForm preview />
+          </div>
+        </section>
       </main>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: footer }} />
       <Script src="/design-v27/interactions.js?v=contact2" strategy="afterInteractive" />

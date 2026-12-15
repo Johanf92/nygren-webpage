@@ -40,7 +40,7 @@ export default function ContactPage() {
                 <span className="block break-all text-sm text-muted-ink group-hover:underline">{caroline.email}</span>
               </span>
             </a>
-            <Link href="/#finn-frem" className="group flex min-h-16 items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-mur">
+            <Link href="/#visit" className="group flex min-h-16 items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-mur">
               <MapPin aria-hidden="true" className="size-5 shrink-0 text-mur" />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold">{caroline.location}</span>
