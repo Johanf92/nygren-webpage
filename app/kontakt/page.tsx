@@ -1,7 +1,20 @@
 import { business } from "../data/business";
 import { content } from "../data/content";
 import ContactForm from "../components/ContactForm";
-export const metadata = { title: "Kontakt Caroline · Nygren Massasje" };
+const title = "Kontakt Caroline | Nygren Massasje på Tolvsrød Torg";
+const description =
+  "Har du spørsmål om behandlinger, gavekort eller veien til Tolvsrød Torg 11? Send Caroline Nygren en melding. Du får svar på e-post.";
+export const metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "Nygren Massasje",
+    locale: "nb_NO",
+    type: "website",
+  },
+};
 export default async function ContactPage({
   searchParams,
 }: {
@@ -77,7 +90,13 @@ export default async function ContactPage({
               />
             </svg>
           </div>
-          <ContactForm giftRequest={gift} />
+          <ContactForm
+            giftRequest={gift}
+            unavailable={
+              process.env.VERCEL_ENV === "production" &&
+              !process.env.RESEND_API_KEY?.trim()
+            }
+          />
         </div>
       </section>
     </main>

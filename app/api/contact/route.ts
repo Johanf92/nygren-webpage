@@ -94,7 +94,10 @@ export async function POST(request: Request) {
   const data = await readFields(request).catch(() => null);
   if (!data) return result(400);
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey || process.env.VERCEL_ENV === "production") return result(503);
+  if (!apiKey) return result(503);
+  // Only the Resend account owner can receive messages from the test sender.
+  const sender =
+    process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
   if (!allow(request)) return result(429);
 
   const { name, email, topic, message } = data;
@@ -104,7 +107,7 @@ export async function POST(request: Request) {
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;");
   const payload = JSON.stringify({
-    from: "Nygren Massasje <onboarding@resend.dev>",
+    from: `Nygren Massasje <${sender}>`,
     to: [recipient],
     reply_to: email,
     subject: "Nygren Massasje · " + topic,

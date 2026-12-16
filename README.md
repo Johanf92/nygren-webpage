@@ -48,4 +48,10 @@ npm start
 
 Kjør `node --test tests/headers.test.mjs` i et annet terminalvindu mens serveren kjører. Kontroller mobilmenyen, prisene, «Les mer», Timma, gavekort, kart, Instagram og kontakt på mobil og PC.
 
-**Før første lansering** må dere verifisere avsenderdomenet i Resend, bruke en verifisert avsender, sette nøkkelen i produksjonsmiljøet og erstatte produksjonssperren i kontakt-API-et. Test at Caroline mottar meldingen og kan svare kunden. Oppdater også `robots` i [layout.tsx](app/layout.tsx) slik at produksjon kan indekseres. Frem til da gir kontakt-API-et status 503 i produksjon og sidene har `noindex`.
+## Før dere flytter domenet
+
+På Vercel må `RESEND_API_KEY` være satt for Production. Uten nøkkel viser kontaktsiden en melding om at skjemaet er stengt. En endring i miljøvariabler krever ny utrulling. Uten `RESEND_FROM_EMAIL` bruker skjemaet Resends testavsender, som bare kan sende til kontoeieren. Test fra Vercel-adressen og sjekk at Caroline mottar meldingen og kan svare kunden.
+
+1. Verifiser avsenderdomenet i Resend. Sett `RESEND_FROM_EMAIL` til en adresse på det verifiserte domenet, uten visningsnavn. Mottakeren kan fortsatt være Gmail.
+2. Koble domenet til Vercel når dere er klare. Kontroller begge domenevariantene, kontaktskjemaet, Instagram og Timma.
+3. Aktiver indeksering bare på det endelige domenet i [layout.tsx](app/layout.tsx). Oppdater testen av `robots` i [headers.test.mjs](tests/headers.test.mjs). Velg kanonisk adresse og legg til nettstedskart.

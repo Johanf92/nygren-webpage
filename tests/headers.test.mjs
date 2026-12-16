@@ -11,18 +11,31 @@ test("pages use independent nonces and framing protection", async () => {
     const { headers } = response;
     assert.equal(headers.get("x-content-type-options"), "nosniff");
     assert.equal(headers.get("x-frame-options"), "DENY");
-    assert.equal(headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+    assert.equal(
+      headers.get("referrer-policy"),
+      "strict-origin-when-cross-origin",
+    );
     assert.match(headers.get("permissions-policy"), /camera=\(\)/);
     assert.equal(headers.has("x-powered-by"), false);
     assert.match(headers.get("cache-control"), /no-store/);
     const policy = headers.get("content-security-policy");
     assert.match(policy, /frame-ancestors 'none'/);
     assert.match(policy, /object-src 'none'/);
-    const scripts = policy.split(";").find(rule => rule.trim().startsWith("script-src "));
+    const scripts = policy
+      .split(";")
+      .find((rule) => rule.trim().startsWith("script-src "));
     assert.doesNotMatch(scripts, /unsafe-inline|unsafe-eval/);
     const nonce = scripts.match(/'nonce-([^']+)'/)[1];
     assert.ok(!used.has(nonce));
     used.add(nonce);
-    assert.ok((await response.text()).includes('nonce="' + nonce + '"'));
+    const html = await response.text();
+    assert.ok(html.includes('nonce="' + nonce + '"'));
+    assert.match(html, /name="robots" content="noindex, nofollow"/);
+    assert.match(html, /property="og:locale" content="nb_NO"/);
+    assert.match(
+      html,
+      path === "/" ? /<title>Massasje på Tolvsrød/ : /<title>Kontakt Caroline/,
+    );
+    assert.match(html, /name="description" content="[^"]+"/);
   }
 });

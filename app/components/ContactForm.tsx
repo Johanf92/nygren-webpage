@@ -9,8 +9,10 @@ const treatment = "Hei Caroline! Jeg har et spørsmål om behandling. ";
 
 export default function ContactForm({
   giftRequest = false,
+  unavailable = false,
 }: {
   giftRequest?: boolean;
+  unavailable?: boolean;
 }) {
   const [topic, setTopic] = useState(giftRequest ? "Gavekort" : topics[0]);
   const [message, setMessage] = useState(giftRequest ? gift : "");
@@ -20,7 +22,7 @@ export default function ContactForm({
   const sending = useRef(false);
 
   function select(value: string) {
-    if (sending.current) return;
+    if (sending.current || unavailable) return;
     setTopic(value);
     setNotice("");
     setMessage((old) =>
@@ -35,7 +37,7 @@ export default function ContactForm({
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending.current) return;
+    if (sending.current || unavailable) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
     sending.current = true;
@@ -147,7 +149,7 @@ export default function ContactForm({
       <small>
         Caroline svarer på e-post. Unngå å skrive helseopplysninger i meldingen.
       </small>
-      <button type="submit" disabled={busy} className="book">
+      <button type="submit" disabled={busy || unavailable} className="book">
         {busy ? "Sender …" : "Send melding"}
       </button>
       <small
@@ -155,7 +157,9 @@ export default function ContactForm({
         aria-live="polite"
         className={error ? "notice error" : "notice"}
       >
-        {notice}
+        {unavailable
+          ? "Skjemaet er midlertidig stengt. Skriv til " + business.email
+          : notice}
       </small>
     </form>
   );

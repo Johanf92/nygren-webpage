@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Nygren Massasje | Behandlinger og priser",
   description:
     "Massasje, gravidmassasje, barnemassasje, lymfedrenasje, vipper og bryn og hårfjerning hos Caroline Nygren. Se behandlinger og priser, og bestill time i Timma.",
+  // Keep both the Vercel site and previews out of search until domain launch.
   robots: { index: false, follow: false },
   icons: {
     icon: "/favicon.svg",
