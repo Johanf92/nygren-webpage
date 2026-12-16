@@ -499,7 +499,7 @@ details p {
   aspect-ratio: 1;
   border: 8px solid var(--bg);
   border-radius: 100%;
-  object-position: 50% 25%;
+  object-position: 50% 20%;
 }
 #gave {
   background: #813f2b;
@@ -1112,7 +1112,7 @@ footer .book {
   height: 86px;
   border-radius: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 14%;
   outline: 1px solid #edc9a9;
   outline-offset: 4px;
   margin: 5px;

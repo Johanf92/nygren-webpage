@@ -29,7 +29,7 @@ export default async function ContactPage({
         </a>
         <div className="letter">
           <div className="intro">
-            <img src="/images/caroline.webp" alt="Caroline Nygren" />
+            <img src="/images/caroline-kontakt.webp" alt="Caroline Nygren" />
             <h1 tabIndex={-1}>
               Kontakt <em>Caroline</em>
             </h1>

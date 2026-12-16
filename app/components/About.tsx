@@ -6,7 +6,7 @@ export default function About() {
         <img src="/images/lys.webp" alt="" />
         <img
           className="portrait"
-          src="/images/caroline.webp"
+          src="/images/caroline-om.webp"
           alt="Caroline Nygren"
         />
       </div>
