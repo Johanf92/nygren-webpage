@@ -2,6 +2,7 @@ export type InstagramPost = {
   id: string;
   imageUrl: string;
   videoUrl?: string;
+  clips?: { url: string; poster: string }[];
   permalink: string;
   caption: string;
   mediaType: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
@@ -138,13 +139,16 @@ function previewForMedia(media: Record<string, unknown>): string | null {
   return null;
 }
 
-function albumPreview(media: Record<string, unknown>): string | null {
+function albumChildren(media: Record<string, unknown>) {
   const children = isRecord(media.children) && Array.isArray(media.children.data)
     ? media.children.data
     : [];
 
-  for (const child of children) {
-    if (!isRecord(child)) continue;
+  return children.filter(isRecord);
+}
+
+function albumPreview(media: Record<string, unknown>): string | null {
+  for (const child of albumChildren(media)) {
     const preview = previewForMedia(child);
     if (preview) return preview;
   }
@@ -169,11 +173,16 @@ export function normalizeInstagramPosts(payload: unknown): InstagramPost[] {
     const permalink = postPermalink(media.permalink);
     if (!preview || !permalink) continue;
 
+    const clips = mediaType === "CAROUSEL_ALBUM" ? albumChildren(media).flatMap(child => {
+      const url = child.media_type === "VIDEO" && videoUrl(child.media_url);
+      return url ? [{ url, poster: imageUrl(child.thumbnail_url) ?? preview }] : [];
+    }) : [];
     const parsedTimestamp = typeof media.timestamp === "string" ? Date.parse(media.timestamp) : NaN;
     posts.push({
       id: media.id,
       imageUrl: preview,
       ...(mediaType === "VIDEO" && videoUrl(media.media_url) ? { videoUrl: videoUrl(media.media_url)! } : {}),
+      ...(clips.length ? { clips } : {}),
       permalink,
       caption: typeof media.caption === "string" ? media.caption : "",
       mediaType,

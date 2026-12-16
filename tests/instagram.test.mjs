@@ -257,3 +257,21 @@ test("bounds the provider request with an eight-second abort signal", async (con
   });
   assert.equal(timeout, 8000);
 });
+
+test("mixed albums keep signed video clips in order, with safe covers", () => {
+  const cover = "https://scontent.fbcdn.net/cover.jpg";
+  const first = "https://video.fbcdn.net/clip?signature=temporary";
+  const second = "https://scontent.cdninstagram.com/another.mp4";
+  const [album] = normalizeInstagramPosts({ data: [image({
+    media_type: "CAROUSEL_ALBUM",
+    children: { data: [
+      { media_type: "IMAGE", media_url: cover },
+      { media_type: "VIDEO", media_url: first, thumbnail_url: "https://bad.example/image" },
+      { media_type: "VIDEO", media_url: "https://bad.example/file.mp4" },
+      null,
+      { media_type: "VIDEO", media_url: second, thumbnail_url: cover },
+    ] },
+  })] });
+  assert.deepEqual(album.clips, [{ url: first, poster: cover }, { url: second, poster: cover }]);
+  assert.equal(album.imageUrl, cover);
+});

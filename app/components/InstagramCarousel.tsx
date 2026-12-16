@@ -14,9 +14,64 @@ const dateFormat = new Intl.DateTimeFormat("nb-NO", {
 });
 
 function InstagramPostCard({ post }: { post: InstagramPost }) {
+  const [index, setIndex] = useState(0);
+  const clips = post.clips ?? [];
+  const poster = clips[index]?.poster ?? post.imageUrl;
+  const src = clips[index]?.url ?? post.videoUrl;
+  const player = useRef<HTMLVideoElement>(null);
   const [imageFailed, setImageFailed] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !document.pictureInPictureElement) video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [index, videoFailed]);
+
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = window.setTimeout(() => {
+      if (player.current && player.current.readyState < 2) fail();
+    }, 15000);
+    return () => window.clearTimeout(timer);
+  }, [waiting]);
+
+  function fail() {
+    setWaiting(false);
+    setVideoFailed(true);
+    setVideoPlaying(false);
+  }
+
+  function play() {
+    const video = player.current;
+    if (!video || !src) return;
+    // Keep play() in the tap handler for mobile browsers. No video request before this.
+    video.hidden = false;
+    video.src = src;
+    setVideoPlaying(true);
+    setWaiting(true);
+    video.play().catch(error => {
+      if (player.current !== video || error.name === "AbortError") return;
+      if (error.name === "NotAllowedError") setWaiting(false);
+      else fail();
+    });
+  }
+
+  function nextClip() {
+    player.current?.pause();
+    setWaiting(false);
+    setVideoPlaying(false);
+    setVideoFailed(false);
+    setImageFailed(false);
+    setIndex((index + 1) % clips.length);
+  }
+
   const caption = post.caption.replace(/\s+/g, " ").trim();
   const excerpt = caption.length > 180 ? `${caption.slice(0, 177).trimEnd()}…` : caption;
   const date = post.timestamp ? new Date(post.timestamp) : null;
@@ -25,37 +80,46 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
   return (
     <article className="w-[82vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-paper sm:w-[430px] lg:w-[calc((100%_-_2.5rem)/3)]">
       <div className="relative aspect-[4/5] overflow-hidden bg-leire">
-        {videoPlaying && post.videoUrl && !videoFailed ? (
+        {src && !videoFailed && (
           <video
+            ref={player}
+            key={index}
+            hidden={!videoPlaying}
             className="absolute inset-0 size-full object-contain bg-black"
-            src={post.videoUrl}
-            poster={post.imageUrl}
             controls
             playsInline
-            autoPlay
             preload="none"
-            onError={() => { setVideoFailed(true); setVideoPlaying(false); }}
+            onPlay={event => {
+              const active = event.currentTarget;
+              active.closest("#instagram-posts")?.querySelectorAll("video").forEach(other => {
+                if (other !== active) other.pause();
+              });
+            }}
+            onPlaying={() => setWaiting(false)}
+            onError={fail}
             aria-label="Video fra Instagram"
           />
-        ) : imageFailed ? (
+        )}
+        {waiting && <span role="status" className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-white">Laster video …</span>}
+        {!videoPlaying && (imageFailed ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-muted-ink">
             <Camera aria-hidden="true" className="size-7" />
             <p className="text-base">Se innlegget på Instagram</p>
           </div>
         ) : (
           <Image
-            src={post.imageUrl}
+            src={poster}
             alt=""
             fill
             className="object-cover"
             sizes="(min-width: 1536px) 443px, (min-width: 1024px) 30vw, (min-width: 640px) 430px, 82vw"
             onError={() => setImageFailed(true)}
           />
-        )}
-        {post.mediaType === "VIDEO" && !videoPlaying && !videoFailed && post.videoUrl && (
+        ))}
+        {!videoPlaying && !videoFailed && src && (
           <button
             type="button"
-            onClick={() => setVideoPlaying(true)}
+            onClick={play}
             className="absolute inset-0 flex items-center justify-center bg-black/10 transition hover:bg-black/20 focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-mur"
             aria-label="Spill av Instagram-video i kortet"
           >
@@ -64,7 +128,7 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
             </span>
           </button>
         )}
-        {post.mediaType === "VIDEO" && !videoPlaying && (!post.videoUrl || videoFailed) && (
+        {!videoPlaying && (videoFailed || (post.mediaType === "VIDEO" && !src)) && (
           <a
             href={post.permalink}
             target="_blank"
@@ -76,6 +140,14 @@ function InstagramPostCard({ post }: { post: InstagramPost }) {
               <Play aria-hidden="true" className="size-5 fill-current" /> Se video på Instagram
             </span>
           </a>
+        )}
+        {clips.length > 1 && (
+          <button type="button" className="absolute right-3 top-3" onClick={nextClip}
+            aria-label={`Neste video i innlegget, viser ${index + 1} av ${clips.length}`}>
+            <span className="flex items-center gap-2 rounded-full bg-paper/95 px-4 py-3 text-sm text-ink shadow">
+              {index + 1} / {clips.length} <ArrowRight aria-hidden="true" className="size-4" />
+            </span>
+          </button>
         )}
       </div>
       <div className="p-6">
