@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 const origin = "http://127.0.0.1:5173";
 test("pages use independent nonces and framing protection", async () => {
   const used = new Set();
-  for (const path of ["/", "/design-v27", "/kontakt", "/"]) {
+  for (const path of ["/", "/kontakt?emne=gavekort", "/kontakt", "/"]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200);
     const { headers } = response;

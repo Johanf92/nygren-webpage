@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start --port 5173",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/contact.test.mjs tests/instagram.test.mjs",
     "test:instagram": "node --experimental-strip-types --test tests/instagram.test.mjs"
   },
   "dependencies": {

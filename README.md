@@ -1,86 +1,51 @@
 # Nygren Massasje
 
-Nettsiden til Nygren Massasje, med innholdsoppdateringen fra 4. oktober 2026.
-React, Next.js, TypeScript og Tailwind CSS.
+Nettsiden er bygget med Next.js, TypeScript og Tailwind CSS. Forsiden ligger på `/` og kontaktskjemaet på `/kontakt`.
 
-## Status ved import
+## Start lokalt
 
-Kildekoden er overført fra det opplastede prosjektet og siste oppdateringspakke.
-**Bildefilene gjenstår i GitHub.** Legg filene fra `nygren-bilder.zip` i
-`public/images/` for at logo, portrett og eksempelinnlegg skal vises.
-Pakken er levert separat i samtalen. Ingen uverifiserte bildefiler er lagt inn.
-
-Forventede filer: `logo-full.webp`, `caroline-hero.webp`,
-`caroline-portrait.webp`, `relax3.webp`, `relax7.webp`, `relax9.webp`.
-
-Etter at bildepakkens zip-fil er lagt i prosjektroten:
+Bruk Node.js 24. Med nvm kan du kjøre `nvm install` i prosjektmappen for å bruke versjonen i `.nvmrc`.
 
 ```sh
-unzip -o nygren-bilder.zip
-git add public/images
-git commit -m "Legg til logo og bilder"
-git push
-```
-
-## Kjør lokalt
-
-Bruk Node.js 22.13 eller nyere. Klon repoet til en NY mappe, slik at den gamle
-prosjektmappen beholdes som sikkerhetskopi.
-
-```sh
-git clone https://github.com/Johanf92/nygren-webpage.git
-cd nygren-webpage
-npm install
+npm ci
 npm run dev
 ```
 
-Åpne `http://localhost:5173`. Miljøfilen er valgfri: lenkene har standardverdier.
-For egne lenker, kopier `.env.example` til `.env.local` og fyll ut verdiene.
-Ikke legg tilgangsnøkler eller andre hemmeligheter i Git eller i variabler som
-starter med `NEXT_PUBLIC_`.
+Åpne [localhost:5173](http://localhost:5173). Du kan redigere og se designet uten API-nøkler. Instagram viser da en profillenke, og skjemaet kan ikke sende e-post.
+
+## Hvor endrer jeg innholdet?
+
+| Endring | Fil |
+| --- | --- |
+| Behandlinger, priser, «Les mer» og Timma-kategorier | [treatments.ts](app/data/treatments.ts) |
+| Tekster om Caroline, gavekort, parkering og kontakt | [content.ts](app/data/content.ts) |
+| Adresse, e-post, Timma, Instagram og kartlenker | [business.ts](app/data/business.ts) |
+| Rekkefølge på forsiden | [page.tsx](app/page.tsx) |
+| Overskrifter, knapper og illustrasjoner | [Komponenter](app/components) |
+| Kontaktside og skjema | [Kontaktside](app/kontakt/page.tsx) og [ContactForm.tsx](app/components/ContactForm.tsx) |
+| Farger, typografi, mobilvisning og animasjoner | [globals.css](app/globals.css) |
+| Logo og fotografier | [public/images](public/images) |
+
+For å endre en pris finner du behandlingen i `treatments.ts` og skriver beløpet som et helt tall i `price`. Siden legger til tusenskille og «kr». Sjekk at prisen stemmer med Timma. Behold verdien i `timma` med mindre kategorilenken også er endret.
+
+## Integrasjoner
+
+Kopier `.env.example` til `.env.local` og fyll bare inn verdiene du trenger. Legg hemmelige verdier i Vercels miljøvariabler for riktig miljø. Hold dem utenfor Git og nettleserkoden.
+
+- [Instagram-oppsett](INSTAGRAM-OPPSETT.md). Hvis `NEXT_PUBLIC_INSTAGRAM_URL` allerede er satt, overstyrer den profillenken i karusellen. Videokort har en lenke til originalinnlegget ved avspillingsfeil.
+- [Kontaktskjema](app/api/contact/route.ts). Resend bruker `RESEND_API_KEY` og sender til e-postadressen i `business.ts`. I testoppsettet må denne samsvare med Resend-kontoen. Kundens adresse settes som svaradresse.
+
+## Test og publisering
+
+Jobb i `develop` og kontroller Vercel-forhåndsvisningen før du slår sammen med `main`. Den opprinnelige nettsiden ligger på `archive/old-website`.
 
 ```sh
-npm run typecheck
+npm test
 npm run build
+npm run typecheck
 npm start
 ```
 
-Dette repoet bruker vanlig Next.js-oppstart i stedet for den gamle
-forhåndsvisningsmotoren (Vinext/Cloudflare/Sites). Den gamle zip-filen manglet
-`build/sites-vite-plugin`, som den tidligere oppstarten importerte.
-Ubrukte generator-komponenter og lokal verktøydata er derfor ikke med.
-Top-level pakkeversjoner er beholdt fra originalprosjektet og satt eksplisitt.
-`npm install` lager en `package-lock.json`; legg den til i Git etter en vellykket
-installasjon, slik at fremtidige installasjoner kan bruke `npm ci`.
+Kjør `node --test tests/headers.test.mjs` i et annet terminalvindu mens serveren kjører. Kontroller mobilmenyen, prisene, «Les mer», Timma, gavekort, kart, Instagram og kontakt på mobil og PC.
 
-## Her redigeres innholdet
-
-| Fil | Innhold |
-| --- | --- |
-| `app/page.tsx` | Forside, fast toppmeny, hero, knapper og footer |
-| `app/components/Treatments.tsx` | Behandlingskort, Les mer og prisliste |
-| `app/data/treatments.ts` | Behandlingstekster, priser og varigheter |
-| `app/data/caroline.ts` | Om Caroline, kontakt og besøksinformasjon |
-| `app/components/InstagramCarousel.tsx` | Instagram-karusell og profillenke ved utilgjengelig feed |
-| `app/api/instagram/route.ts` | Serverbasert henting av Instagram-innlegg |
-| `app/kontakt/page.tsx` | Kontaktside |
-| `app/globals.css` | Farger og globale stiler |
-
-## Ikke ferdig tilkoblet
-
-- Instagram-koden er klar for kontotilkobling. Se [Instagram-oppsett](INSTAGRAM-OPPSETT.md) for Meta-app, konto-ID og hemmelige serververdier.
-- Gavekortknappen bruker bookinglenken inntil `NEXT_PUBLIC_GIFTCARD_URL` er satt.
-- Kontaktskjemaet åpner kundens e-postprogram. Det sender ikke fra serveren.
-- Adresse, kartlenke, parkering og utdanning må bekreftes med Caroline.
-- Behandlingsteksten er et kundelevert utkast, ikke faglig verifiserte påstander.
-  Se `NYGREN-OPPDATERING-2026-10-04.md` for publiseringssjekken.
-
-Opplasting til GitHub publiserer ikke nettsiden til domenet. Ingen automatisk
-deploy er satt opp. Instagram henter først ekte innlegg når kontotilgangen er
-konfigurert; tilgangsnøkler ligger ikke i repoet.
-
-## Kontroller
-
-TS/TSX-syntaks og de 22 prisene/varighetene er kontrollert mot den opplastede
-versjonen. Full installasjon, applikasjonsbygging og nettlesertest er ikke
-utført i denne overføringen. Kjør kommandoene over etter at bildene er lagt inn.
+**Før første lansering** må dere verifisere avsenderdomenet i Resend, bruke en verifisert avsender, sette nøkkelen i produksjonsmiljøet og erstatte produksjonssperren i kontakt-API-et. Test at Caroline mottar meldingen og kan svare kunden. Oppdater også `robots` i [layout.tsx](app/layout.tsx) slik at produksjon kan indekseres. Frem til da gir kontakt-API-et status 503 i produksjon og sidene har `noindex`.

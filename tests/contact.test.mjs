@@ -44,7 +44,7 @@ test("contact preview", async t => {
 });
 
 test("Contact links and form submissions stay in the browser", async () => {
-  for (const path of ["app/design-v27/content.ts", "app/kontakt/page.tsx", "app/components/ContactForm.tsx", "public/design-v27/interactions.js"]) {
+  for (const path of ["app/components/Footer.tsx", "app/kontakt/page.tsx", "app/components/ContactForm.tsx"]) {
     const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
     assert.doesNotMatch(source, /mailto:/i, path);
   }
