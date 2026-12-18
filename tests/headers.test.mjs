@@ -33,7 +33,7 @@ test("pages use independent nonces and framing protection", async () => {
     assert.match(html, /name="robots" content="noindex, nofollow"/);
     assert.match(html, /property="og:locale" content="nb_NO"/);
     const titles = {
-      "/": /<title>Massasje på Tolvsrød/,
+      "/": /<title>Nygren Massasje [|] Tønsberg<\/title>/,
       "/kontakt": /<title>Kontakt Caroline/,
       "/personvern": /<title>Personvern/,
     };

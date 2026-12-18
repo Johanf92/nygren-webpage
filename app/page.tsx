@@ -5,9 +5,9 @@ import GiftCard from "./components/GiftCard";
 import InstagramCarousel from "./components/InstagramCarousel";
 import Location from "./components/Location";
 
-const title = "Massasje på Tolvsrød Torg i Tønsberg | Nygren Massasje";
+const title = "Nygren Massasje | Tønsberg";
 const description =
-  "Se behandlinger og priser hos Caroline Nygren på Tolvsrød Torg. Bestill massasje, lymfedrenasje, vipper og bryn eller hårfjerning, eller kjøp gavekort.";
+  "Massasje hos Caroline Nygren på Tolvsrød Torg i Tønsberg. Se behandlinger og priser, bestill time eller kjøp gavekort.";
 export const metadata = {
   title,
   description,
