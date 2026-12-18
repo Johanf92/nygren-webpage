@@ -59,4 +59,4 @@ På Vercel må `RESEND_API_KEY` være satt for Production. Uten nøkkel viser ko
 
 1. Verifiser avsenderdomenet i Resend. Sett `RESEND_FROM_EMAIL` til en adresse på det verifiserte domenet, uten visningsnavn. Mottakeren kan fortsatt være Gmail.
 2. Koble domenet til Vercel når dere er klare. Kontroller begge domenevariantene, kontaktskjemaet, Instagram og Timma.
-3. Aktiver indeksering bare på det endelige domenet i [layout.tsx](app/layout.tsx). Oppdater testen av `robots` i [headers.test.mjs](tests/headers.test.mjs). Velg kanonisk adresse og legg til nettstedskart.
+3. Kontroller at `carolinenygren.no` videresendes til `www.carolinenygren.no` i Vercel. Sjekk `/sitemap.xml` og den gamle lenken `/massasje/caroline/`. Bare produksjon på eget domene åpnes for indeksering. Vercel-adresser og localhost beholder `noindex`.

@@ -1,3 +1,4 @@
+import { siteUrl } from "../lib/site";
 import { business } from "../data/business";
 import { content } from "../data/content";
 import ContactForm from "../components/ContactForm";
@@ -5,6 +6,7 @@ const title = "Kontakt Caroline | Nygren Massasje på Tolvsrød Torg";
 const description =
   "Har du spørsmål om behandlinger, gavekort eller veien til Tolvsrød Torg 11? Send Caroline Nygren en melding. Du får svar på e-post.";
 export const metadata = {
+  alternates: { canonical: `${siteUrl}/kontakt` },
   title,
   description,
   openGraph: {

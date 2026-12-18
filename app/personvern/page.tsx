@@ -1,3 +1,4 @@
+import { siteUrl } from "../lib/site";
 import { business } from "../data/business";
 
 const title = "Personvern | Nygren Massasje";
@@ -5,6 +6,7 @@ const description =
   "Slik behandler Nygren Massasje opplysningene dine ved kontakt, timebestilling og påmelding til nyhetsbrev.";
 
 export const metadata = {
+  alternates: { canonical: `${siteUrl}/personvern` },
   title,
   description,
   openGraph: { title, description, locale: "nb_NO", siteName: "Nygren Massasje" },
