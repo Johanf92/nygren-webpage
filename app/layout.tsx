@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { siteHost } from "./lib/site";
+import { isProduction, siteHost } from "./lib/site";
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "./components/Header";
@@ -9,7 +9,7 @@ import BookingModal from "./components/BookingModal";
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host")?.toLowerCase();
   const publicSite =
-    process.env.VERCEL_ENV === "production" &&
+    isProduction &&
     (host === siteHost || host === "carolinenygren.no");
 
   return {

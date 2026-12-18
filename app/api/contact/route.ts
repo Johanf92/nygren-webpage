@@ -13,9 +13,10 @@ function allow(request: Request) {
     counts.clear();
     until = Date.now() + 10 * 60_000;
   }
-  const ip =
-    request.headers.get("x-vercel-forwarded-for")?.split(",")[0] || "local";
-  const key = createHash("sha256").update(ip).digest("hex");
+  const ip = process.env.NETLIFY_CONTEXT
+    ? request.headers.get("x-nf-client-connection-ip")
+    : request.headers.get("x-vercel-forwarded-for")?.split(",")[0];
+  const key = createHash("sha256").update(ip?.trim() || "local").digest("hex");
   const count = counts.get(key) ?? 0;
   const total = counts.get("total") ?? 0;
   if (count >= 5 || total >= 20) return false;
@@ -77,7 +78,9 @@ export async function POST(request: Request) {
   // Next.js can use an internal hostname for request.url behind a proxy.
   const host = request.headers.get("host");
   const protocol =
-    process.env.VERCEL === "1" ? "https:" : new URL(request.url).protocol;
+    process.env.NETLIFY_CONTEXT || process.env.VERCEL === "1"
+      ? "https:"
+      : new URL(request.url).protocol;
   if (
     !host ||
     origin !== protocol + "//" + host ||

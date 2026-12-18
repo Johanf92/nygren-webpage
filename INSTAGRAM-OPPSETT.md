@@ -113,7 +113,7 @@ fornyes mens det fortsatt er gyldig; lagre både returnert token og ny
 utløpstid. For Unified Login avhenger utløpet av konfigureringen i Meta.
 Tilgang kan også tilbakekalles før utløpsdatoen.
 
-Tilgangsnøkkelen må fornyes manuelt. Oppdater `INSTAGRAM_ACCESS_TOKEN` i Vercel for miljøene som bruker kontoen, og start en ny utrulling. Kontroller karusellen etterpå.
+Tilgangsnøkkelen må fornyes manuelt. Oppdater `INSTAGRAM_ACCESS_TOKEN` hos driftsleverandøren for miljøene som bruker kontoen, og start en ny utrulling. Kontroller karusellen etterpå.
 
 Kilder: [Instagram Login – tokenfornyelse](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login#refresh-a-long-lived-token),
 [Unified Login – token](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/authentication)

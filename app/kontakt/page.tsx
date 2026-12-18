@@ -1,4 +1,4 @@
-import { siteUrl } from "../lib/site";
+import { isProduction, siteUrl } from "../lib/site";
 import { business } from "../data/business";
 import { content } from "../data/content";
 import ContactForm from "../components/ContactForm";
@@ -94,10 +94,7 @@ export default async function ContactPage({
           </div>
           <ContactForm
             giftRequest={gift}
-            unavailable={
-              process.env.VERCEL_ENV === "production" &&
-              !process.env.RESEND_API_KEY?.trim()
-            }
+            unavailable={isProduction && !process.env.RESEND_API_KEY?.trim()}
           />
         </div>
       </section>

@@ -11,11 +11,12 @@ const fields = {
   message: "Hei <Caroline>",
   website: "",
 };
-function send(data = fields, source = origin) {
+function send(data = fields, source = origin, headers = {}) {
   return POST(
     new Request(origin + "/api/contact", {
       method: "POST",
       headers: {
+        ...headers,
         host: "example.test",
         origin: source,
         "content-type": "application/json",
@@ -81,6 +82,31 @@ test("contact delivery in preview and production", async (t) => {
   assert.equal((await send()).status, 429);
   delete process.env.RESEND_API_KEY;
   assert.equal((await send()).status, 503);
+});
+
+test("Netlify limits each visitor separately using its own IP header", async (t) => {
+  const previous = process.env.NETLIFY_CONTEXT;
+  t.after(() => {
+    if (previous === undefined) delete process.env.NETLIFY_CONTEXT;
+    else process.env.NETLIFY_CONTEXT = previous;
+    delete process.env.RESEND_API_KEY;
+  });
+  process.env.NETLIFY_CONTEXT = "production";
+  process.env.RESEND_API_KEY = "test-only";
+  t.mock.method(globalThis, "fetch", async () => Response.json({ id: "test" }));
+  const visitor = { "x-nf-client-connection-ip": "192.0.2.1" };
+  for (let i = 0; i < 5; i++) {
+    assert.equal((await send(fields, origin, visitor)).status, 200);
+  }
+  const limited = await send(fields, origin, {
+    ...visitor,
+    "x-vercel-forwarded-for": "192.0.2.7",
+  });
+  assert.equal(limited.status, 429);
+  const other = await send(fields, origin, {
+    "x-nf-client-connection-ip": "192.0.2.2",
+  });
+  assert.equal(other.status, 200);
 });
 
 test("Contact links and form submissions stay in the browser", async () => {

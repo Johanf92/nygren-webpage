@@ -1,6 +1,7 @@
 import { siteUrl } from "../lib/site";
 import { business } from "../data/business";
 
+const hosting = process.env.NETLIFY_CONTEXT ? "Netlify" : "Vercel";
 const title = "Personvern | Nygren Massasje";
 const description =
   "Slik behandler Nygren Massasje opplysningene dine ved kontakt, timebestilling og påmelding til nyhetsbrev.";
@@ -57,7 +58,7 @@ export default function PrivacyPage() {
       <h2>Eksterne tjenester</h2>
       <p>
         Jeg bruker Timma til timebestilling, kunderegister og gavekort.
-        Vercel drifter nettsiden, og Resend sender meldinger fra skjemaet til
+        {hosting} drifter nettsiden, og Resend sender meldinger fra skjemaet til
         innboksen min i Gmail. For å forebygge misbruk teller nettsiden
         innsendinger i perioder på ti minutter ved hjelp av en kode basert på
         IP-adressen din.

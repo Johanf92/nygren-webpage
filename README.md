@@ -30,7 +30,7 @@ For å endre en pris finner du behandlingen i `treatments.ts` og skriver beløpe
 
 ## Integrasjoner
 
-Opprett `.env.local` i prosjektroten hvis du vil teste integrasjonene lokalt. I Vercel legger du verdiene under **Environment Variables** for hvert aktuelt miljø. Hold nøklene utenfor Git.
+Opprett `.env.local` i prosjektroten hvis du vil teste integrasjonene lokalt. I Netlify eller Vercel legger du verdiene under **Environment Variables** for hvert aktuelt miljø. Hold nøklene utenfor Git.
 
 | Integrasjon | Påkrevd | Valgfritt |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Opprett `.env.local` i prosjektroten hvis du vil teste integrasjonene lokalt. I 
 
 ## Test og publisering
 
-Jobb i `develop` og kontroller Vercel-forhåndsvisningen før du slår sammen med `main`. Den opprinnelige nettsiden ligger på `archive/old-website`.
+Jobb i `develop` og kontroller forhåndsvisningen før du slår sammen med `main`. Den opprinnelige nettsiden ligger på `archive/old-website`.
 
 ```sh
 npm test
@@ -55,8 +55,8 @@ Kjør `node --test tests/headers.test.mjs` i et annet terminalvindu mens servere
 
 ## Før dere flytter domenet
 
-På Vercel må `RESEND_API_KEY` være satt for Production. Uten nøkkel viser kontaktsiden en melding om at skjemaet er stengt. En endring i miljøvariabler krever ny utrulling. Uten `RESEND_FROM_EMAIL` bruker skjemaet Resends testavsender, som bare kan sende til kontoeieren. Test fra Vercel-adressen og sjekk at Caroline mottar meldingen og kan svare kunden.
+På Netlify og Vercel må `RESEND_API_KEY` være satt for Production. Uten nøkkel viser kontaktsiden en melding om at skjemaet er stengt. En endring i miljøvariabler krever ny utrulling. Uten `RESEND_FROM_EMAIL` bruker skjemaet Resends testavsender, som bare kan sende til kontoeieren. Test fra prosjektets nettadresse og sjekk at Caroline mottar meldingen og kan svare kunden.
 
 1. Verifiser avsenderdomenet i Resend. Sett `RESEND_FROM_EMAIL` til en adresse på det verifiserte domenet, uten visningsnavn. Mottakeren kan fortsatt være Gmail.
-2. Koble domenet til Vercel når dere er klare. Kontroller begge domenevariantene, kontaktskjemaet, Instagram og Timma.
-3. Kontroller at `carolinenygren.no` videresendes til `www.carolinenygren.no` i Vercel. Sjekk `/sitemap.xml` og den gamle lenken `/massasje/caroline/`. Bare produksjon på eget domene åpnes for indeksering. Vercel-adresser og localhost beholder `noindex`.
+2. Koble domenet til valgt leverandør når dere er klare. Kontroller begge domenevariantene, kontaktskjemaet, Instagram og Timma.
+3. Kontroller at `carolinenygren.no` videresendes til `www.carolinenygren.no` hos leverandøren. Sjekk `/sitemap.xml` og den gamle lenken `/massasje/caroline/`. Bare produksjon på eget domene åpnes for indeksering. Netlify-adresser, Vercel-adresser og localhost beholder `noindex`.
