@@ -1,17 +1,6 @@
 # Instagram på Nygren Massasje
 
-## Hva som er klart
-
-Nettsiden har en serverrute, `/api/instagram`, som henter inntil seks innlegg
-fra den tilkoblede kontoen. Tilgangsnøkkelen blir på serveren. Karusellen viser
-bilder, korte bildetekster når de finnes, publiseringsdato og lenker til
-originalinnleggene. Videoer bruker et forhåndsvisningsbilde; album vises som
-ett kort. Det finnes ingen innloggingsknapp for nettsidens besøkende.
-
-Oppdiktede eksempelinnlegg er fjernet. Når kontoen ikke er koblet til, eller
-feeden ikke kan hentes, viser seksjonen en lenke til Instagram-profilen.
-Ingen Meta-konto er koblet til gjennom kildekoden, og ingen hemmeligheter
-skal legges i GitHub.
+Serverruten `/api/instagram` henter opptil seks innlegg. Tilgangsnøkkelen blir på serveren. Hvis innlasting feiler, kan besøkende åpne Instagram-profilen eller det aktuelle innlegget.
 
 ## 1. Finn riktig Meta-oppsett
 
@@ -117,26 +106,14 @@ innlegg med tilgjengelige forhåndsvisningsbilder.
 
 ## 3. Oppdatering og varig drift
 
-Meta-forespørselen har Next.js-cache på én time. Feeden oppdateres derfor
-omtrent hver time ved besøk, ikke gjennom en separat bakgrunnsjobb. Signed
-bildeadresser fra Instagram kan utløpe; et bilde som ikke kan lastes vises
-som en lenke til originalinnlegget. Ingen tilfeldige erstatningsbilder brukes.
+Next.js kan hente nye innlegg ved neste besøk etter fem minutter. Lenker til bilder og videoer kan utløpe.
 
 For Instagram Login er dashboardtoken normalt gyldig i 60 dager. Det må
 fornyes mens det fortsatt er gyldig; lagre både returnert token og ny
 utløpstid. For Unified Login avhenger utløpet av konfigureringen i Meta.
 Tilgang kan også tilbakekalles før utløpsdatoen.
 
-Automatisk tokenfornyelse er ikke satt opp. Før offentlig drift bør vi velge
-hosting, kontrollere det faktiske tokenoppsettet og avtale fornyelse. En
-automatisk løsning trenger en planlagt serverjobb og varig lagring av nye
-hemmeligheter. For Unified Login lagres også client business ID og `config_id`
-sammen med tokenet og Instagram-ID-en. Det holder ikke å skrive en ny tokenverdi til en midlertidig
-fil i en serverless-instans.
-
-Når nettsiden senere skal publiseres, må hostingen støtte Next.js-serverruter.
-Legg de samme hemmelige verdiene inn i hostingens servermiljø. GitHub-koden
-alene inneholder ingen kontotilgang og publiserer ikke nettsiden.
+Tilgangsnøkkelen må fornyes manuelt. Oppdater `INSTAGRAM_ACCESS_TOKEN` i Vercel for miljøene som bruker kontoen, og start en ny utrulling. Kontroller karusellen etterpå.
 
 Kilder: [Instagram Login – tokenfornyelse](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login#refresh-a-long-lived-token),
 [Unified Login – token](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/authentication)

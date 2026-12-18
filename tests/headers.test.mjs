@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 const origin = "http://127.0.0.1:5173";
 test("pages use independent nonces and framing protection", async () => {
   const used = new Set();
-  for (const path of ["/", "/kontakt?emne=gavekort", "/kontakt", "/"]) {
+  for (const path of ["/", "/kontakt?emne=gavekort", "/kontakt", "/personvern", "/"]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200);
     const { headers } = response;
@@ -32,10 +32,16 @@ test("pages use independent nonces and framing protection", async () => {
     assert.ok(html.includes('nonce="' + nonce + '"'));
     assert.match(html, /name="robots" content="noindex, nofollow"/);
     assert.match(html, /property="og:locale" content="nb_NO"/);
-    assert.match(
-      html,
-      path === "/" ? /<title>Massasje på Tolvsrød/ : /<title>Kontakt Caroline/,
-    );
+    const titles = {
+      "/": /<title>Nygren Massasje [|] Tønsberg<\/title>/,
+      "/kontakt": /<title>Kontakt Caroline/,
+      "/personvern": /<title>Personvern/,
+    };
+    assert.match(html, titles[new URL(path, origin).pathname]);
+    assert.match(html, /<footer[\s\S]*href="\/personvern">Personvern<\/a>/);
+    if (path.startsWith("/kontakt")) {
+      assert.match(html, /<form[\s\S]*href="\/personvern"[^>]*>Les om personvern<\/a>/);
+    }
     assert.match(html, /name="description" content="[^"]+"/);
   }
 });

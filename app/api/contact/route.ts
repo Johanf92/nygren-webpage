@@ -5,7 +5,7 @@ const recipient = business.email;
 const topics = new Set(["Behandling", "Gavekort", "Annet"]);
 const maxBytes = 12_288;
 
-// Best-effort preview limits per running function instance, not a distributed quota.
+// Best-effort limits per running function instance, not a distributed quota.
 const counts = new Map<string, number>();
 let until = 0;
 function allow(request: Request) {

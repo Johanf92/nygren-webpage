@@ -32,4 +32,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/design-v27", "/kontakt"] };
+export const config = { matcher: ["/", "/kontakt", "/personvern"] };

@@ -11,7 +11,7 @@ export type InstagramPost = {
 
 type InstagramHost = "graph.instagram.com" | "graph.facebook.com";
 
-export type InstagramConfig = {
+type InstagramConfig = {
   host: InstagramHost;
   userId: string;
   accessToken: string;

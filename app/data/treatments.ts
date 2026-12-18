@@ -204,7 +204,7 @@ export const treatments = [
     ],
   },
 ];
-export type Treatment = (typeof treatments)[number];
+type Treatment = (typeof treatments)[number];
 export function bookingUrl(treatment: Treatment) {
   return business.booking + "#" + treatment.timma;
 }

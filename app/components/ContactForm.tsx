@@ -147,7 +147,8 @@ export default function ContactForm({
         />
       </label>
       <small>
-        Caroline svarer på e-post. Unngå å skrive helseopplysninger i meldingen.
+        Caroline svarer på e-post. Unngå å sende helseopplysninger.{" "}
+        <a className="underline" href="/personvern">Les om personvern</a>.
       </small>
       <button type="submit" disabled={busy || unavailable} className="book">
         {busy ? "Sender …" : "Send melding"}
