@@ -26,6 +26,7 @@ export default function Footer() {
       <div className="legal">
         <span>© Nygren Massasje</span>
         <a href="/kontakt">Kontakt</a>
+        <a href="/personvern">Personvern</a>
         <a href="#" id="toplink">
           Til toppen ↑
         </a>

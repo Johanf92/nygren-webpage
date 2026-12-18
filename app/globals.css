@@ -968,6 +968,7 @@ footer {
   color: var(--rust);
 }
 .legal {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 30px;
@@ -1072,6 +1073,18 @@ footer .book {
   .legal {
     gap: 10px;
     font-size: 11px;
+  }
+}
+@media (max-width: 460px) {
+  .legal {
+    row-gap: 0;
+  }
+  .legal span {
+    flex-basis: 100%;
+    padding-top: 10px;
+  }
+  #toplink {
+    margin-left: auto;
   }
 }
 #kontakt {
@@ -1684,4 +1697,34 @@ a svg {
     width: 42px;
     height: 42px;
   }
+}
+
+/* Personvern */
+.privacy {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) 6% 64px;
+  box-sizing: content-box;
+  overflow-wrap: anywhere;
+}
+.privacy > a {
+  font-size: 14px;
+  color: var(--rust);
+}
+.privacy h1 {
+  font-size: clamp(44px, 5vw, 64px);
+  margin: 22px 0 16px;
+}
+.privacy h2 {
+  margin: 32px 0 10px;
+  font-size: clamp(26px, 3vw, 32px);
+}
+.privacy p {
+  max-width: none;
+  margin-top: 10px;
+  font-size: 16px;
+}
+.privacy p a {
+  color: var(--rust);
+  text-decoration: underline;
 }
