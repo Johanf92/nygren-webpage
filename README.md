@@ -30,7 +30,12 @@ For å endre en pris finner du behandlingen i `treatments.ts` og skriver beløpe
 
 ## Integrasjoner
 
-Kopier `.env.example` til `.env.local` og fyll bare inn verdiene du trenger. Legg hemmelige verdier i Vercels miljøvariabler for riktig miljø. Hold dem utenfor Git og nettleserkoden.
+Opprett `.env.local` i prosjektroten hvis du vil teste integrasjonene lokalt. I Vercel legger du verdiene under **Environment Variables** for hvert aktuelt miljø. Hold nøklene utenfor Git.
+
+| Integrasjon | Påkrevd | Valgfritt |
+| --- | --- | --- |
+| Instagram | `INSTAGRAM_API_HOST`, `INSTAGRAM_USER_ID`, `INSTAGRAM_ACCESS_TOKEN` | `INSTAGRAM_API_VERSION` (standard `v27.0`), `NEXT_PUBLIC_INSTAGRAM_URL` (offentlig profillenke) |
+| Resend | `RESEND_API_KEY` | `RESEND_FROM_EMAIL` (verifisert avsenderadresse) |
 
 - [Instagram-oppsett](INSTAGRAM-OPPSETT.md). Hvis `NEXT_PUBLIC_INSTAGRAM_URL` allerede er satt, overstyrer den profillenken i karusellen. Videokort har en lenke til originalinnlegget ved avspillingsfeil.
 - [Kontaktskjema](app/api/contact/route.ts). Resend bruker `RESEND_API_KEY` og sender til e-postadressen i `business.ts`. I testoppsettet må denne samsvare med Resend-kontoen. Kundens adresse settes som svaradresse.

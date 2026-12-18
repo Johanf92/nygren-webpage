@@ -3,12 +3,9 @@
 /* Farger fra Carolines profilreferanse. Mørkere tekst/hover for lesbarhet. */
 @theme {
   --color-mur: #a45225;
-  --color-mur-dark: #803e1c;
   --color-keramikk: #e39b6d;
-  --color-tre: #e3b992;
   --color-leire: #edddd0;
   --color-sand: #f6e9db;
-  --color-te: #f6e9e1;
   --color-paper: #fffaf4;
   --color-ink: #302823;
   --color-muted-ink: #66534d;
@@ -18,10 +15,6 @@
   --font-sans: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
 }
 
-:root {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
-}
 html {
   scroll-behavior: smooth;
 }
