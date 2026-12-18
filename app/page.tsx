@@ -1,3 +1,4 @@
+import { siteUrl } from "./lib/site";
 import Hero from "./components/Hero";
 import Treatments from "./components/Treatments";
 import About from "./components/About";
@@ -9,6 +10,7 @@ const title = "Nygren Massasje | Tønsberg";
 const description =
   "Massasje hos Caroline Nygren på Tolvsrød Torg i Tønsberg. Se behandlinger og priser, bestill time eller kjøp gavekort.";
 export const metadata = {
+  alternates: { canonical: `${siteUrl}/` },
   title,
   description,
   openGraph: {

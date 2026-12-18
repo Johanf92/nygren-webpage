@@ -45,3 +45,18 @@ test("pages use independent nonces and framing protection", async () => {
     assert.match(html, /name="description" content="[^"]+"/);
   }
 });
+
+test("canonical URLs, sitemap and legacy Caroline link", async () => {
+  const site = "https://www.carolinenygren.no";
+  const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+  const robots = await (await fetch(origin + "/robots.txt")).text();
+  assert.ok(robots.includes("Sitemap: " + site + "/sitemap.xml"));
+  for (const path of ["/", "/kontakt", "/personvern"]) {
+    const html = await (await fetch(origin + path)).text();
+    assert.ok(html.includes('rel="canonical" href="' + site + path + '"'));
+    assert.ok(sitemap.includes("<loc>" + site + path + "</loc>"));
+  }
+  const old = await fetch(origin + "/massasje/caroline", { redirect: "manual" });
+  assert.equal(old.status, 308);
+  assert.equal(old.headers.get("location"), "/#om");
+});

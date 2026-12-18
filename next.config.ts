@@ -3,7 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/design-v27", destination: "/", permanent: false }];
+    return [
+      { source: "/massasje/caroline", destination: "/#om", permanent: true },
+      { source: "/design-v27", destination: "/", permanent: false },
+    ];
   },
   async headers() {
     return [{
