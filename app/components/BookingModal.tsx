@@ -1,4 +1,5 @@
 "use client";
+import { X } from "lucide-react";
 import { business } from "../data/business";
 import { content } from "../data/content";
 import { bookingUrl, treatments, numberLabel } from "../data/treatments";
@@ -11,9 +12,10 @@ export default function BookingModal() {
       <button
         aria-label="Lukk"
         id="dismiss"
+        className="grid place-items-center p-0"
         onClick={(e) => e.currentTarget.closest("dialog")?.close()}
       >
-        ×
+        <X size={18} aria-hidden="true" />
       </button>
       <div className="pickHead">
         <b>Nygren Massasje · Tolvsrød Torg</b>
