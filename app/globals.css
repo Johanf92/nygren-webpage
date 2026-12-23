@@ -64,6 +64,7 @@ h3 {
 }
 body {
   --rust: #92482e;
+  --section-gutter: max(7.4%, (100% - 1680px) / 2);
   --bg: #faf5ed;
   --ink: #352820;
   margin: 0;
@@ -101,7 +102,7 @@ summary {
 }
 header {
   justify-content: space-between;
-  padding: 0 6%;
+  padding: 0 max(6%, (100% - 1690px) / 2);
   height: 84px;
   position: sticky;
   top: 0;
@@ -148,6 +149,8 @@ header .book {
   grid-template-columns: 53% 47%;
   align-items: center;
   position: relative;
+  max-width: 1920px;
+  margin-inline: auto;
 }
 .copy {
   padding: 60px 3% 60px 14%;
@@ -174,6 +177,12 @@ header .book {
   left: 0;
   right: 0;
   background: linear-gradient(90deg, var(--bg), transparent 26%);
+}
+/* Fade the outer edge as space opens up beside the centered hero. */
+@media (width > 1920px) {
+  .photo {
+    mask-image: linear-gradient(to left, transparent, black min(20%, 50vw - 960px));
+  }
 }
 b {
   font: 600 11px Arial;
@@ -224,7 +233,7 @@ p {
   border-color: var(--rust);
 }
 section {
-  padding: 86px 7.4%;
+  padding: 86px var(--section-gutter);
   background: #efe4d6;
 }
 h2 {
@@ -520,7 +529,7 @@ details p {
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 1vw;
+  gap: min(1vw, 20px);
   border-radius: 9px;
   outline: 1px solid #b1856070;
   outline-offset: -12px;
@@ -940,9 +949,9 @@ footer {
   border-top: 1px solid #8e5f3829;
   display: grid;
   grid-template-columns: 1fr auto auto;
-  gap: 32px 7vw;
+  gap: 32px min(7vw, 136px);
   align-items: center;
-  padding: 42px 7.4% 16px;
+  padding: 42px var(--section-gutter) 16px;
   font-size: 15px;
   color: #49362b;
 }
@@ -1635,7 +1644,7 @@ a svg {
 #instagram {
   background: #faf5ed;
   color: #352820;
-  padding: clamp(36px, 4vw, 68px) 7.4%;
+  padding: clamp(36px, 4vw, 68px) var(--section-gutter);
   text-align: left;
 }
 #instagram h2 {
